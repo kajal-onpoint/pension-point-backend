@@ -1,0 +1,21 @@
+/** Pure calculation engine: no I/O, no clock, no randomness (CLAUDE.md §2.3). Story 1.6 / 2.2. */
+export { Decimal } from "decimal.js";
+export * from "./version.js";
+export * from "./errors.js";
+export * from "./lineage.js";
+export * from "./dates.js";
+export * from "./options.js";
+export * from "./rules.js";
+export * from "./compose.js";
+export * from "./catalogue.js";
+export * from "./pay.js";
+export * from "./pay-concordance.js";
+export * from "./rounding.js";
+export * from "./calc.js";
+export * from "./service.js";
+export * from "./pension.js";
+export * from "./family.js";
+export * from "./gratuity.js";
+export * from "./commutation.js";
+export * from "./roll.js";
+export * from "./case.js";

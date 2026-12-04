@@ -1,0 +1,1912 @@
+{
+  "baseline": "maharashtra-mcs-1982",
+  "version": "0.4.0",
+  "prepared": "2026-12-01",
+  "warning": "Every value is a candidate until confirmed by each tenant's Accounts & Legal. Statuses: CONFIRMED_OBS = verified by arithmetic on ZP output; CANDIDATE = believed correct, confirm; TO_CONFIRM = unknown, engine must block while null. A TO_CONFIRM parameter always has value null. Operational settings (LC cycle, lump-sum routing) live in tenant cycle_settings, not here.",
+  "default_revision": {
+    "gr_ref": "BASELINE-0.1 (to be replaced by actual GR references)",
+    "effective_from": "1982-01-01",
+    "effective_to": null
+  },
+  "government_resolutions": [
+    {
+      "gr_no": "[verify] MCS (Revised Pay) Rules, 1998",
+      "gr_date": "1998-12-31",
+      "subject_en": "Maharashtra Civil Services (Revised Pay) Rules, 1998: 5th pay commission scales",
+      "issuing_department": "Finance Department, Government of Maharashtra",
+      "statewide_effective_from": "1996-01-01",
+      "gr_type": "PAY_COMMISSION",
+      "confidence": "VERIFY",
+      "pay_commission": "5PC",
+      "summary_en": "Revised pay scales from 1 Jan 1996.",
+      "note": "Number and date to verify against the official GR copy; entered from memory (DRAFT)."
+    },
+    {
+      "gr_no": "[verify] 5th PC pension provisions GR",
+      "gr_date": "1999-04-30",
+      "subject_en": "Pension, gratuity and minimum pension under the 5th pay commission",
+      "issuing_department": "Finance Department, Government of Maharashtra",
+      "statewide_effective_from": "1996-01-01",
+      "gr_type": "PENSION",
+      "confidence": "VERIFY",
+      "pay_commission": "5PC",
+      "summary_en": "Gratuity ceiling Rs 3.5 lakh; minimum pension (figure to verify).",
+      "note": "Number and date to verify against the official GR copy; entered from memory (DRAFT)."
+    },
+    {
+      "gr_no": "[verify] DR series under the 5th PC (1996-2005)",
+      "gr_date": "2005-12-31",
+      "subject_en": "Dearness relief to pensioners, 5th pay commission series (one record standing for the individual DR GRs of 1996-2005)",
+      "issuing_department": "Finance Department, Government of Maharashtra",
+      "statewide_effective_from": "1996-01-01",
+      "gr_type": "DR",
+      "confidence": "VERIFY",
+      "pay_commission": "5PC",
+      "summary_en": "Half-yearly DR rates on 5th PC pensions. From 1 Apr 2004 the rate shown includes 50% dearness pension.",
+      "note": "Individual GR numbers to be entered. Rates mirror the central series; verify each Maharashtra GR and its date."
+    },
+    {
+      "gr_no": "[verify] MCS (Revised Pay) Rules, 2009",
+      "gr_date": "2009-02-27",
+      "subject_en": "Maharashtra Civil Services (Revised Pay) Rules, 2009: 6th pay commission pay bands and grade pay",
+      "issuing_department": "Finance Department, Government of Maharashtra",
+      "statewide_effective_from": "2006-01-01",
+      "gr_type": "PAY_COMMISSION",
+      "confidence": "VERIFY",
+      "pay_commission": "6PC",
+      "summary_en": "Pay bands with grade pay from 1 Jan 2006.",
+      "note": "Number and date to verify against the official GR copy; entered from memory (DRAFT)."
+    },
+    {
+      "gr_no": "[verify] 6th PC pension provisions GR",
+      "gr_date": "2009-04-30",
+      "subject_en": "Pension provisions under the 6th pay commission",
+      "issuing_department": "Finance Department, Government of Maharashtra",
+      "statewide_effective_from": "2006-01-01",
+      "gr_type": "PENSION",
+      "confidence": "VERIFY",
+      "pay_commission": "6PC",
+      "summary_en": "Full pension after 20 years of qualifying service; better of last pay or 10-month average; gratuity ceiling Rs 7 lakh (all to verify).",
+      "note": "Number and date to verify against the official GR copy; entered from memory (DRAFT)."
+    },
+    {
+      "gr_no": "[verify] 6th PC revision of pre-2006 pensions",
+      "gr_date": "2009-04-30",
+      "subject_en": "Revision of pension of pre-2006 pensioners and family pensioners",
+      "issuing_department": "Finance Department, Government of Maharashtra",
+      "statewide_effective_from": "2006-01-01",
+      "gr_type": "PENSION_REVISION",
+      "confidence": "VERIFY",
+      "pay_commission": "6PC",
+      "summary_en": "Existing pensions revised from 1 Jan 2006 (multiplier / minimum of pay band; to verify). Applied through a bulk revision batch.",
+      "note": "Number and date to verify against the official GR copy; entered from memory (DRAFT)."
+    },
+    {
+      "gr_no": "[verify] DR series under the 6th PC (2006-2015)",
+      "gr_date": "2015-12-31",
+      "subject_en": "Dearness relief to pensioners, 6th pay commission series (one record standing for the individual DR GRs of 2006-2015)",
+      "issuing_department": "Finance Department, Government of Maharashtra",
+      "statewide_effective_from": "2006-01-01",
+      "gr_type": "DR",
+      "confidence": "VERIFY",
+      "pay_commission": "6PC",
+      "summary_en": "Half-yearly DR rates on 6th PC pensions.",
+      "note": "Individual GR numbers to be entered. Rates mirror the central series; verify each Maharashtra GR and its date."
+    },
+    {
+      "gr_no": "[verify] MCS (Revised Pay) Rules, 2019",
+      "gr_date": "2019-01-30",
+      "subject_en": "Maharashtra Civil Services (Revised Pay) Rules, 2019: 7th pay commission pay matrix",
+      "issuing_department": "Finance Department, Government of Maharashtra",
+      "statewide_effective_from": "2016-01-01",
+      "gr_type": "PAY_COMMISSION",
+      "confidence": "VERIFY",
+      "pay_commission": "7PC",
+      "summary_en": "Pay matrix levels S-1 to S-30 from 1 Jan 2016; cash payment from 1 Jan 2019 (to verify).",
+      "note": "Number and date to verify against the official GR copy; entered from memory (DRAFT)."
+    },
+    {
+      "gr_no": "PEN-2019/C.R.58/SER-4",
+      "gr_date": "2019-03-01",
+      "subject_en": "Pension provisions of the Maharashtra Civil Services (Revised Pay) Rules 2019 (7th pay commission): pension, family pension, gratuity, commutation",
+      "issuing_department": "Finance Department, Government of Maharashtra",
+      "statewide_effective_from": "2016-01-01",
+      "gr_type": "PENSION",
+      "pay_commission": "7PC",
+      "confidence": "READ",
+      "summary_en": "Pension basis = better of last pay or 10-month average; gratuity ceiling Rs 14 lakh from 1 Jan 2016; enhanced family pension 10 years for death in service; commutation 40% with Annexure I table for retirements from 1 Jan 2019; maximum pension 50% of highest pay.",
+      "note": "Read in full on 30 Nov 2026 (proposed-answers doc)."
+    },
+    {
+      "gr_no": "[verify] 7th PC revision of pre-2016 pensions",
+      "gr_date": "2019-01-24",
+      "subject_en": "Revision of pension of pre-2016 pensioners and family pensioners",
+      "issuing_department": "Finance Department, Government of Maharashtra",
+      "statewide_effective_from": "2016-01-01",
+      "gr_type": "PENSION_REVISION",
+      "confidence": "VERIFY",
+      "pay_commission": "7PC",
+      "summary_en": "Existing pensions revised from 1 Jan 2016 by the 2.57 multiplier or notional fixation, whichever is more beneficial (to verify). Applied through a bulk revision batch.",
+      "note": "Number and date to verify against the official GR copy; entered from memory (DRAFT)."
+    },
+    {
+      "gr_no": "[verify] DR series under the 7th PC (2016 to Jun 2024)",
+      "gr_date": "2024-03-31",
+      "subject_en": "Dearness relief to pensioners, 7th pay commission series up to June 2024 (one record standing for the individual DR GRs)",
+      "issuing_department": "Finance Department, Government of Maharashtra",
+      "statewide_effective_from": "2016-01-01",
+      "gr_type": "DR",
+      "confidence": "VERIFY",
+      "pay_commission": "7PC",
+      "summary_en": "Half-yearly DR rates on 7th PC pensions, 0% from 1 Jan 2016 to 50% from 1 Jan 2024.",
+      "note": "Individual GR numbers to be entered. Rates mirror the central series; Maharashtra often paid later with arrears. Verify each GR."
+    },
+    {
+      "gr_no": "[verify] DR 53% from 1 Jul 2024",
+      "gr_date": "2024-12-31",
+      "subject_en": "Dearness relief at 53% from 1 July 2024",
+      "issuing_department": "Finance Department, Government of Maharashtra",
+      "statewide_effective_from": "2024-07-01",
+      "gr_type": "DR",
+      "confidence": "VERIFY",
+      "pay_commission": "7PC",
+      "note": "Number and date to verify against the official GR copy; entered from memory (DRAFT)."
+    },
+    {
+      "gr_no": "[verify] DR 55% from 1 Jan 2025",
+      "gr_date": "2025-06-30",
+      "subject_en": "Dearness relief at 55% from 1 January 2025",
+      "issuing_department": "Finance Department, Government of Maharashtra",
+      "statewide_effective_from": "2025-01-01",
+      "gr_type": "DR",
+      "confidence": "VERIFY",
+      "pay_commission": "7PC",
+      "note": "Number and date to verify against the official GR copy; entered from memory (DRAFT)."
+    },
+    {
+      "gr_no": "[verify] DR 58% from 1 Jul 2025",
+      "gr_date": "2025-12-31",
+      "subject_en": "Dearness relief at 58% from 1 July 2025",
+      "issuing_department": "Finance Department, Government of Maharashtra",
+      "statewide_effective_from": "2025-07-01",
+      "gr_type": "DR",
+      "confidence": "VERIFY",
+      "pay_commission": "7PC",
+      "note": "Number and date to verify against the official GR copy; entered from memory (DRAFT)."
+    },
+    {
+      "gr_no": "[GR no. to confirm] DR 60% from 1 Jan 2026",
+      "gr_date": "2026-06-30",
+      "subject_en": "Dearness relief at 60% from 1 January 2026",
+      "issuing_department": "Finance Department, Government of Maharashtra",
+      "statewide_effective_from": "2026-01-01",
+      "gr_type": "DR",
+      "confidence": "VERIFY",
+      "pay_commission": "7PC",
+      "summary_en": "Rate confirmed by arithmetic on the ZP bill (CONFIRMED_OBS); GR number to confirm.",
+      "note": "Rate observed on the ZP bill; GR number and date to confirm."
+    },
+    {
+      "gr_no": "[verify] Gratuity ceiling Rs 20 lakh (2024)",
+      "gr_date": "2024-10-31",
+      "subject_en": "Retirement and death gratuity ceiling raised to Rs 20 lakh",
+      "issuing_department": "Finance Department, Government of Maharashtra",
+      "statewide_effective_from": null,
+      "gr_type": "GRATUITY",
+      "confidence": "VERIFY",
+      "pay_commission": "7PC",
+      "summary_en": "Approved October 2024. GR text not read, so no rule revision is staged yet; the ceiling stays Rs 14 lakh until it is.",
+      "note": "GR not read: number, date and effective date to verify before a revision is staged."
+    }
+  ],
+  "parameters": [
+    {
+      "key": "superannuation_age_years",
+      "value": {
+        "default": 58,
+        "by_group": {
+          "D": 60
+        }
+      },
+      "status": "CANDIDATE",
+      "unit": "years",
+      "note": "By designation group"
+    },
+    {
+      "key": "superannuation_date_rule",
+      "value": "END_OF_MONTH",
+      "status": "CANDIDATE"
+    },
+    {
+      "key": "birthday_on_first_rule",
+      "value": "PREVIOUS_MONTH_END",
+      "status": "CANDIDATE",
+      "note": "Retire on the last day of the previous month when DOB is the 1st (Maharashtra service rules; Q-22). Best-answer default, 30 Nov 2026."
+    },
+    {
+      "key": "service_end_inclusive",
+      "value": true,
+      "status": "CANDIDATE"
+    },
+    {
+      "key": "qs_fraction_rule",
+      "value": "THREE_MONTHS_OR_MORE_AS_HALF_YEAR",
+      "status": "CANDIDATE",
+      "note": "Low confidence best-answer default; TMC to confirm."
+    },
+    {
+      "key": "pensionable_pay_basis",
+      "status": "CANDIDATE",
+      "note": "50% of last basic pay or of the 10-month average, whichever is more beneficial: GR PEN-2019/C.R.58/SER-4 dated 1 Mar 2019 para 5.1 (Q-03). Confirm TMC adopted the GR.",
+      "revisions": [
+        {
+          "value": "AVG_10",
+          "effective_from": "1982-01-01",
+          "effective_to": "2005-12-31",
+          "status": "CANDIDATE",
+          "note": "Pre-2006: average emoluments of the last 10 months (verify)"
+        },
+        {
+          "value": "MAX_OF_BOTH",
+          "effective_from": "2006-01-01",
+          "effective_to": "2015-12-31",
+          "gr_ref": "[verify] 6th PC pension provisions GR",
+          "status": "CANDIDATE",
+          "note": "6th PC: better of last pay or 10-month average (verify)"
+        },
+        {
+          "value": "MAX_OF_BOTH",
+          "effective_from": "2016-01-01",
+          "effective_to": null,
+          "gr_ref": "PEN-2019/C.R.58/SER-4",
+          "status": "CANDIDATE",
+          "note": "GR of 1 Mar 2019 para 5.1 (read)"
+        }
+      ]
+    },
+    {
+      "key": "avg_pay_months",
+      "value": 10,
+      "status": "CANDIDATE",
+      "unit": "months"
+    },
+    {
+      "key": "pension_rate",
+      "value": 0.5,
+      "status": "CANDIDATE"
+    },
+    {
+      "key": "full_pension_service_years",
+      "status": "CANDIDATE",
+      "unit": "years",
+      "revisions": [
+        {
+          "value": 33,
+          "effective_from": "1982-01-01",
+          "effective_to": "2005-12-31",
+          "status": "CANDIDATE",
+          "note": "Pre-2006: 33 years for full pension (verify)"
+        },
+        {
+          "value": 20,
+          "effective_from": "2006-01-01",
+          "effective_to": null,
+          "gr_ref": "[verify] 6th PC pension provisions GR",
+          "status": "CANDIDATE",
+          "note": "From 1 Jan 2006: 20 years (verify the 6th PC pension GR)"
+        }
+      ]
+    },
+    {
+      "key": "minimum_qualifying_service_years",
+      "value": 10,
+      "status": "CANDIDATE",
+      "unit": "years"
+    },
+    {
+      "key": "minimum_pension",
+      "status": "CONFIRMED_OBS",
+      "unit": "INR/month",
+      "note": "Many ZP bill rows sit exactly at 7,500; confirm GR",
+      "revisions": [
+        {
+          "value": null,
+          "effective_from": "1982-01-01",
+          "effective_to": "1995-12-31",
+          "status": "TO_CONFIRM",
+          "note": "Pre-1996 minimum not known"
+        },
+        {
+          "value": 1275,
+          "effective_from": "1996-01-01",
+          "effective_to": "2005-12-31",
+          "gr_ref": "[verify] 5th PC pension provisions GR",
+          "status": "CANDIDATE",
+          "note": "Central 5th CPC figure; Maharashtra figure to verify"
+        },
+        {
+          "value": 3500,
+          "effective_from": "2006-01-01",
+          "effective_to": "2015-12-31",
+          "gr_ref": "[verify] 6th PC pension provisions GR",
+          "status": "CANDIDATE",
+          "note": "Central 6th CPC figure; Maharashtra figure to verify"
+        },
+        {
+          "value": 7500,
+          "effective_from": "2016-01-01",
+          "effective_to": null,
+          "gr_ref": "PEN-2019/C.R.58/SER-4",
+          "status": "CONFIRMED_OBS",
+          "note": "Many ZP bill rows sit at exactly 7,500"
+        }
+      ]
+    },
+    {
+      "key": "compassionate_max_fraction",
+      "value": 0.6667,
+      "status": "CANDIDATE",
+      "note": "Of invalid pension (Rule 101)"
+    },
+    {
+      "key": "fp_enhanced_rate",
+      "value": 0.5,
+      "status": "CANDIDATE",
+      "note": "Of last pay; seen in ZP PPO"
+    },
+    {
+      "key": "fp_ordinary_rate",
+      "value": 0.3,
+      "status": "CONFIRMED_OBS",
+      "note": "ZP summary shows 30%"
+    },
+    {
+      "key": "fp_enhanced_years",
+      "value": 7,
+      "status": "CONFIRMED_OBS",
+      "unit": "years",
+      "note": "Death AFTER retirement only (Rule 116(4)(a)(ii), unchanged by the 2019 GR para 7.2). ZP PPO wording."
+    },
+    {
+      "key": "fp_enhanced_years_death_in_service",
+      "value": 10,
+      "status": "CANDIDATE",
+      "unit": "years",
+      "note": "Enhanced family pension for 10 years from the date of death, no age limit, for death in service on or after 1 Jan 2016: GR PEN-2019/C.R.58/SER-4 dated 1 Mar 2019 para 7.1 (amends Rule 116(4)(a)(i)). Earlier deaths: fp_enhanced_years and fp_enhanced_until_age.",
+      "gr_ref": "PEN-2019/C.R.58/SER-4",
+      "gr_date": "2019-03-01",
+      "effective_from": "2016-01-01",
+      "effective_to": null
+    },
+    {
+      "key": "fp_enhanced_until_age",
+      "value": 65,
+      "status": "CONFIRMED_OBS",
+      "unit": "years",
+      "note": "Death AFTER retirement only. For death in service the age limit was deleted (2019 GR para 7.1). ZP PPO wording."
+    },
+    {
+      "key": "fp_enhanced_cap_to_service_pension",
+      "value": true,
+      "status": "CANDIDATE"
+    },
+    {
+      "key": "minimum_family_pension",
+      "status": "CANDIDATE",
+      "unit": "INR/month",
+      "note": "Assumed equal to minimum pension; TMC to confirm (Q-07).",
+      "revisions": [
+        {
+          "value": null,
+          "effective_from": "1982-01-01",
+          "effective_to": "1995-12-31",
+          "status": "TO_CONFIRM",
+          "note": "Pre-1996 minimum not known"
+        },
+        {
+          "value": 1275,
+          "effective_from": "1996-01-01",
+          "effective_to": "2005-12-31",
+          "gr_ref": "[verify] 5th PC pension provisions GR",
+          "status": "CANDIDATE",
+          "note": "Central 5th CPC figure; Maharashtra figure to verify"
+        },
+        {
+          "value": 3500,
+          "effective_from": "2006-01-01",
+          "effective_to": "2015-12-31",
+          "gr_ref": "[verify] 6th PC pension provisions GR",
+          "status": "CANDIDATE",
+          "note": "Central 6th CPC figure; Maharashtra figure to verify"
+        },
+        {
+          "value": 7500,
+          "effective_from": "2016-01-01",
+          "effective_to": null,
+          "gr_ref": "PEN-2019/C.R.58/SER-4",
+          "status": "CANDIDATE",
+          "note": "Same as minimum pension (verify)"
+        }
+      ]
+    },
+    {
+      "key": "family_eligibility_rules",
+      "value": {
+        "order": [
+          {
+            "member": "SPOUSE",
+            "ends_on": [
+              "DEATH",
+              "REMARRIAGE"
+            ],
+            "note": "More than one eligible spouse: equal shares"
+          },
+          {
+            "member": "SON",
+            "ends_on": [
+              "DEATH",
+              "AGE_25",
+              "MARRIAGE",
+              "EMPLOYMENT"
+            ]
+          },
+          {
+            "member": "DAUGHTER",
+            "ends_on": [
+              "DEATH",
+              "AGE_25",
+              "MARRIAGE",
+              "EMPLOYMENT"
+            ]
+          },
+          {
+            "member": "DISABLED_CHILD",
+            "ends_on": [
+              "DEATH",
+              "EMPLOYMENT"
+            ],
+            "note": "For life, with periodic disability certificate"
+          },
+          {
+            "member": "DEPENDENT_PARENT",
+            "ends_on": [
+              "DEATH"
+            ]
+          }
+        ]
+      },
+      "status": "CANDIDATE",
+      "note": "Best-answer default; remarriage and unmarried/widowed/divorced daughter rules to confirm with TMC (Q-07). Children take turns eldest first."
+    },
+    {
+      "key": "gratuity_rate_per_half_year",
+      "value": 0.25,
+      "status": "CANDIDATE"
+    },
+    {
+      "key": "gratuity_max_half_years",
+      "value": 66,
+      "status": "CANDIDATE"
+    },
+    {
+      "key": "gratuity_multiplier_cap",
+      "value": 16.5,
+      "status": "CANDIDATE"
+    },
+    {
+      "key": "gratuity_ceiling",
+      "status": "CANDIDATE",
+      "unit": "INR",
+      "note": "Rs 14 lakh for retirements/deaths from 1 Jan 2016: GR PEN-2019/C.R.58/SER-4 dated 1 Mar 2019 para 6 and 6.1. Cabinet approved Rs 20 lakh in Oct 2024; add a new revision when that GR and its effective date are known (Q-04).",
+      "revisions": [
+        {
+          "value": null,
+          "effective_from": "1982-01-01",
+          "effective_to": "1995-12-31",
+          "status": "TO_CONFIRM",
+          "note": "Pre-1996 ceiling not known"
+        },
+        {
+          "value": 350000,
+          "effective_from": "1996-01-01",
+          "effective_to": "2005-12-31",
+          "gr_ref": "[verify] 5th PC pension provisions GR",
+          "status": "CANDIDATE",
+          "note": "5th PC: Rs 3.5 lakh (verify)"
+        },
+        {
+          "value": 700000,
+          "effective_from": "2006-01-01",
+          "effective_to": "2015-12-31",
+          "gr_ref": "[verify] 6th PC pension provisions GR",
+          "status": "CANDIDATE",
+          "note": "6th PC: Rs 7 lakh (verify)"
+        },
+        {
+          "value": 1400000,
+          "effective_from": "2016-01-01",
+          "effective_to": null,
+          "gr_ref": "PEN-2019/C.R.58/SER-4",
+          "status": "CANDIDATE",
+          "note": "GR of 1 Mar 2019 (read). Rs 20 lakh GR of 2024 not yet read, so not staged"
+        }
+      ]
+    },
+    {
+      "key": "gratuity_emoluments_basis",
+      "value": "BASIC",
+      "status": "CANDIDATE",
+      "note": "Matches the research workbook and golden GC-02; low confidence, TMC to confirm (Q-04)."
+    },
+    {
+      "key": "service_gratuity_rule",
+      "value": "HALF_MONTH_EMOLUMENTS_PER_HALF_YEAR",
+      "status": "CANDIDATE",
+      "note": "Half a month of emoluments per completed six-monthly period of QS when QS is below the minimum for pension; best-answer default."
+    },
+    {
+      "key": "commutation_max_pct",
+      "value": 0.4,
+      "status": "CONFIRMED_OBS",
+      "note": "ZP shows 40%"
+    },
+    {
+      "key": "commutation_months_multiplier",
+      "value": 12,
+      "status": "CONFIRMED_OBS"
+    },
+    {
+      "key": "commutation_age_basis",
+      "value": "AGE_NEXT_BIRTHDAY",
+      "status": "CANDIDATE"
+    },
+    {
+      "key": "commutation_restoration_years",
+      "value": 15,
+      "status": "CANDIDATE",
+      "unit": "years"
+    },
+    {
+      "key": "commutation_reduction_start_rule",
+      "value": "FROM_MONTH_AFTER_PAYMENT",
+      "status": "CANDIDATE",
+      "note": "Matches ZP bill row ZP-E / golden RL-05; the 2019 GR is silent (Q-25). Alternative: EARLIER_OF_3_MONTHS_FROM_ORDER_OR_PAYMENT_DATE (ZP CPO wording)."
+    },
+    {
+      "key": "rounding_rule",
+      "value": "HALF_UP_RUPEE_PER_COMPONENT",
+      "status": "CONFIRMED_OBS"
+    },
+    {
+      "key": "part_month_rule",
+      "value": "PRO_RATA_CALENDAR_DAYS",
+      "status": "CANDIDATE",
+      "note": "Standard practice; TMC to confirm (Q-09)."
+    },
+    {
+      "key": "additional_pension_effective_rule",
+      "value": "FROM_FIRST_OF_MONTH_OF_BIRTHDAY",
+      "status": "CANDIDATE"
+    },
+    {
+      "key": "dr_base",
+      "value": "FULL_BASIC_PLUS_ADDITIONAL",
+      "status": "CONFIRMED_OBS",
+      "note": "DR on uncommuted basic + additional pension"
+    },
+    {
+      "key": "max_recovery_pct_of_pension",
+      "value": null,
+      "status": "TO_CONFIRM"
+    },
+    {
+      "key": "notional_increment_rule",
+      "value": null,
+      "status": "TO_CONFIRM",
+      "note": "Does the corporation add one notional increment for retirement on 30 June / 31 December? Set by GR or the corporation's resolution."
+    },
+    {
+      "key": "notional_increment_rate",
+      "value": null,
+      "status": "TO_CONFIRM",
+      "unit": "fraction",
+      "note": "Annual increment rate used for the notional increment (7th PC: 3%, verify)."
+    },
+    {
+      "key": "pension_revision_method",
+      "status": "CANDIDATE",
+      "note": "How existing pensions are revised on a new pay commission (bulk revision).",
+      "revisions": [
+        {
+          "value": null,
+          "effective_from": "1982-01-01",
+          "effective_to": "2005-12-31",
+          "status": "TO_CONFIRM",
+          "note": "Pre-2006 revisions not modelled"
+        },
+        {
+          "value": "BETTER_OF_BOTH",
+          "effective_from": "2006-01-01",
+          "effective_to": "2015-12-31",
+          "gr_ref": "[verify] 6th PC revision of pre-2006 pensions",
+          "note": "Multiplier or minimum of pay band, whichever is more (verify)"
+        },
+        {
+          "value": "BETTER_OF_BOTH",
+          "effective_from": "2016-01-01",
+          "effective_to": null,
+          "gr_ref": "[verify] 7th PC revision of pre-2016 pensions",
+          "note": "2.57 multiplier or notional fixation, whichever is more (verify)"
+        }
+      ]
+    },
+    {
+      "key": "pension_revision_multiplier",
+      "status": "CANDIDATE",
+      "unit": "multiplier",
+      "revisions": [
+        {
+          "value": null,
+          "effective_from": "1982-01-01",
+          "effective_to": "2005-12-31",
+          "status": "TO_CONFIRM"
+        },
+        {
+          "value": 1.86,
+          "effective_from": "2006-01-01",
+          "effective_to": "2015-12-31",
+          "gr_ref": "[verify] 6th PC revision of pre-2006 pensions",
+          "note": "Central 6th CPC figure; verify the Maharashtra GR"
+        },
+        {
+          "value": 2.57,
+          "effective_from": "2016-01-01",
+          "effective_to": null,
+          "gr_ref": "[verify] 7th PC revision of pre-2016 pensions",
+          "note": "Verify against the GR"
+        }
+      ]
+    }
+  ],
+  "rate_tables": {
+    "ADDITIONAL_PENSION_SLABS": {
+      "rows": [
+        {
+          "from_age": 80,
+          "to_age": 85,
+          "pct": 0.2,
+          "status": "CONFIRMED_OBS"
+        },
+        {
+          "from_age": 85,
+          "to_age": 90,
+          "pct": 0.3,
+          "status": "CANDIDATE"
+        },
+        {
+          "from_age": 90,
+          "to_age": 95,
+          "pct": 0.4,
+          "status": "CANDIDATE"
+        },
+        {
+          "from_age": 95,
+          "to_age": 100,
+          "pct": 0.5,
+          "status": "CANDIDATE"
+        },
+        {
+          "from_age": 100,
+          "to_age": null,
+          "pct": 1.0,
+          "status": "CANDIDATE"
+        }
+      ]
+    },
+    "COMMUTATION_FACTOR": {
+      "status": "CANDIDATE",
+      "gr_ref": "PEN-2019/C.R.58/SER-4",
+      "applies_to": "Retirements on or after 2019-01-01 (para 8, 8.2); retirements 2016-01-01 to 2018-12-31 do not get the revised table",
+      "note": "Values as printed in the GR copy read on 30 Nov 2026. Ages 52 (8.708) and 76 (5.057) break the declining pattern and may be typos in the source: verify against the official GR before activation. Do NOT use the 9.073 test fixture in production. Row key \"age\" is the age on the next birthday.",
+      "rows": [
+        {
+          "age": 20,
+          "factor": 9.19
+        },
+        {
+          "age": 21,
+          "factor": 9.187
+        },
+        {
+          "age": 22,
+          "factor": 9.186
+        },
+        {
+          "age": 23,
+          "factor": 9.185
+        },
+        {
+          "age": 24,
+          "factor": 9.184
+        },
+        {
+          "age": 25,
+          "factor": 9.183
+        },
+        {
+          "age": 26,
+          "factor": 9.182
+        },
+        {
+          "age": 27,
+          "factor": 9.18
+        },
+        {
+          "age": 28,
+          "factor": 9.178
+        },
+        {
+          "age": 29,
+          "factor": 9.176
+        },
+        {
+          "age": 30,
+          "factor": 9.173
+        },
+        {
+          "age": 31,
+          "factor": 9.169
+        },
+        {
+          "age": 32,
+          "factor": 9.164
+        },
+        {
+          "age": 33,
+          "factor": 9.159
+        },
+        {
+          "age": 34,
+          "factor": 9.152
+        },
+        {
+          "age": 35,
+          "factor": 9.145
+        },
+        {
+          "age": 36,
+          "factor": 9.136
+        },
+        {
+          "age": 37,
+          "factor": 9.126
+        },
+        {
+          "age": 38,
+          "factor": 9.116
+        },
+        {
+          "age": 39,
+          "factor": 9.103
+        },
+        {
+          "age": 40,
+          "factor": 9.09
+        },
+        {
+          "age": 41,
+          "factor": 9.075
+        },
+        {
+          "age": 42,
+          "factor": 9.059
+        },
+        {
+          "age": 43,
+          "factor": 9.04
+        },
+        {
+          "age": 44,
+          "factor": 9.019
+        },
+        {
+          "age": 45,
+          "factor": 8.996
+        },
+        {
+          "age": 46,
+          "factor": 8.971
+        },
+        {
+          "age": 47,
+          "factor": 8.943
+        },
+        {
+          "age": 48,
+          "factor": 8.913
+        },
+        {
+          "age": 49,
+          "factor": 8.881
+        },
+        {
+          "age": 50,
+          "factor": 8.846
+        },
+        {
+          "age": 51,
+          "factor": 8.808
+        },
+        {
+          "age": 52,
+          "factor": 8.708,
+          "suspect": true
+        },
+        {
+          "age": 53,
+          "factor": 8.724
+        },
+        {
+          "age": 54,
+          "factor": 8.678
+        },
+        {
+          "age": 55,
+          "factor": 8.627
+        },
+        {
+          "age": 56,
+          "factor": 8.572
+        },
+        {
+          "age": 57,
+          "factor": 8.512
+        },
+        {
+          "age": 58,
+          "factor": 8.446
+        },
+        {
+          "age": 59,
+          "factor": 8.371
+        },
+        {
+          "age": 60,
+          "factor": 8.287
+        },
+        {
+          "age": 61,
+          "factor": 8.194
+        },
+        {
+          "age": 62,
+          "factor": 8.093
+        },
+        {
+          "age": 63,
+          "factor": 7.982
+        },
+        {
+          "age": 64,
+          "factor": 7.862
+        },
+        {
+          "age": 65,
+          "factor": 7.731
+        },
+        {
+          "age": 66,
+          "factor": 7.591
+        },
+        {
+          "age": 67,
+          "factor": 7.431
+        },
+        {
+          "age": 68,
+          "factor": 7.262
+        },
+        {
+          "age": 69,
+          "factor": 7.083
+        },
+        {
+          "age": 70,
+          "factor": 6.897
+        },
+        {
+          "age": 71,
+          "factor": 6.703
+        },
+        {
+          "age": 72,
+          "factor": 6.502
+        },
+        {
+          "age": 73,
+          "factor": 6.296
+        },
+        {
+          "age": 74,
+          "factor": 6.085
+        },
+        {
+          "age": 75,
+          "factor": 5.872
+        },
+        {
+          "age": 76,
+          "factor": 5.057,
+          "suspect": true
+        },
+        {
+          "age": 77,
+          "factor": 5.443
+        },
+        {
+          "age": 78,
+          "factor": 5.229
+        },
+        {
+          "age": 79,
+          "factor": 5.018
+        },
+        {
+          "age": 80,
+          "factor": 4.812
+        },
+        {
+          "age": 81,
+          "factor": 4.611
+        }
+      ],
+      "gr_date": "2019-03-01",
+      "effective_from": "2019-01-01"
+    },
+    "DEATH_GRATUITY_SLABS": {
+      "status": "CANDIDATE",
+      "rows": [
+        {
+          "qs_from_years": 0,
+          "qs_to_years": 1,
+          "multiple_of_emoluments": 2
+        },
+        {
+          "qs_from_years": 1,
+          "qs_to_years": 5,
+          "multiple_of_emoluments": 6
+        },
+        {
+          "qs_from_years": 5,
+          "qs_to_years": 20,
+          "multiple_of_emoluments": 12
+        },
+        {
+          "qs_from_years": 20,
+          "qs_to_years": null,
+          "per_half_year": 0.5,
+          "max_multiple": 33
+        }
+      ]
+    },
+    "BREAK_TYPES": {
+      "status": "TO_CONFIRM",
+      "rows": [
+        {
+          "code": "EOL_NO_MC",
+          "label_en": "Extraordinary leave (not on medical certificate)",
+          "qualifying": false
+        },
+        {
+          "code": "SUSPENSION_NON_DUTY",
+          "label_en": "Suspension treated as non-duty",
+          "qualifying": false
+        },
+        {
+          "code": "UNAUTH_ABSENCE",
+          "label_en": "Unauthorised absence",
+          "qualifying": false
+        },
+        {
+          "code": "EOL_MC",
+          "label_en": "Extraordinary leave on medical certificate",
+          "qualifying": true
+        },
+        {
+          "code": "OTHER",
+          "label_en": "Other (specify)",
+          "qualifying": false
+        }
+      ]
+    }
+  },
+  "categories": [
+    {
+      "code": "SUPERANNUATION",
+      "label_en": "Superannuation pension",
+      "label_mr": "सेवानिवृत्ती वेतन",
+      "rule_ref": "R63"
+    },
+    {
+      "code": "RETIRING",
+      "label_en": "Retiring / voluntary pension",
+      "label_mr": "स्वेच्छा सेवानिवृत्ती वेतन",
+      "rule_ref": "R64-66"
+    },
+    {
+      "code": "INVALID",
+      "label_en": "Invalid pension",
+      "label_mr": "रुग्णता निवृत्तीवेतन",
+      "rule_ref": "R68-80"
+    },
+    {
+      "code": "COMPENSATION",
+      "label_en": "Compensation pension",
+      "label_mr": "नुकसान भरपाई निवृत्तीवेतन",
+      "rule_ref": "R81-84"
+    },
+    {
+      "code": "COMPULSORY",
+      "label_en": "Compulsory retirement pension",
+      "label_mr": "सक्तीची सेवानिवृत्ती वेतन",
+      "rule_ref": "TO_CONFIRM"
+    },
+    {
+      "code": "COMPASSIONATE",
+      "label_en": "Compassionate allowance",
+      "label_mr": "अनुकंपा भत्ता",
+      "rule_ref": "R100-103"
+    },
+    {
+      "code": "FAMILY",
+      "label_en": "Family pension",
+      "label_mr": "कुटुंब निवृत्तीवेतन",
+      "rule_ref": "R116"
+    },
+    {
+      "code": "PROVISIONAL",
+      "label_en": "Provisional pension",
+      "label_mr": "तात्पुरते निवृत्तीवेतन",
+      "rule_ref": "TO_CONFIRM"
+    }
+  ],
+  "document_types": [
+    {
+      "code": "SERVICE_BOOK",
+      "label_en": "Service book (verified copy)",
+      "mandatory_for": [
+        "*"
+      ]
+    },
+    {
+      "code": "PENSION_FORM",
+      "label_en": "Pension application form / pension papers",
+      "mandatory_for": [
+        "*"
+      ]
+    },
+    {
+      "code": "LPC",
+      "label_en": "Last pay certificate",
+      "mandatory_for": [
+        "*"
+      ]
+    },
+    {
+      "code": "NO_DUES",
+      "label_en": "No-dues certificates",
+      "mandatory_for": [
+        "*"
+      ]
+    },
+    {
+      "code": "ACCOMMODATION_NOC",
+      "label_en": "Government accommodation NOC",
+      "mandatory_for": []
+    },
+    {
+      "code": "NOMINATION",
+      "label_en": "Nomination & family details",
+      "mandatory_for": [
+        "*"
+      ]
+    },
+    {
+      "code": "ID_PROOF",
+      "label_en": "Identity proof",
+      "mandatory_for": [
+        "*"
+      ]
+    },
+    {
+      "code": "BANK_PASSBOOK",
+      "label_en": "Bank passbook / cancelled cheque",
+      "mandatory_for": [
+        "*"
+      ]
+    },
+    {
+      "code": "PHOTO",
+      "label_en": "Photograph (JPEG)",
+      "mandatory_for": [
+        "*"
+      ]
+    },
+    {
+      "code": "SIGNATURE",
+      "label_en": "Signature (JPEG)",
+      "mandatory_for": [
+        "*"
+      ]
+    },
+    {
+      "code": "MEDICAL_BOARD",
+      "label_en": "Medical board certificate",
+      "restricted": true,
+      "mandatory_for": [
+        "INVALID"
+      ]
+    },
+    {
+      "code": "DEATH_CERT",
+      "label_en": "Death certificate",
+      "mandatory_for": [
+        "FAMILY"
+      ]
+    },
+    {
+      "code": "LEGAL_HEIR",
+      "label_en": "Legal heir / succession proof",
+      "mandatory_for": []
+    },
+    {
+      "code": "VRS_ACCEPTANCE",
+      "label_en": "VRS notice & acceptance order",
+      "mandatory_for": [
+        "RETIRING"
+      ]
+    },
+    {
+      "code": "DOB_PROOF",
+      "label_en": "Date of birth proof",
+      "mandatory_for": [
+        "*"
+      ]
+    },
+    {
+      "code": "PAN_CARD",
+      "label_en": "PAN card copy",
+      "mandatory_for": [
+        "SUPERANNUATION",
+        "RETIRING",
+        "INVALID",
+        "COMPENSATION",
+        "COMPULSORY",
+        "COMPASSIONATE"
+      ]
+    },
+    {
+      "code": "AADHAAR_MASKED",
+      "label_en": "Aadhaar copy (masked, last 4 digits visible)",
+      "mandatory_for": []
+    },
+    {
+      "code": "JOINT_PHOTO",
+      "label_en": "Joint photograph with spouse",
+      "mandatory_for": [
+        "SUPERANNUATION",
+        "RETIRING",
+        "INVALID",
+        "COMPENSATION",
+        "COMPULSORY",
+        "COMPASSIONATE"
+      ]
+    },
+    {
+      "code": "FAMILY_DETAILS",
+      "label_en": "Family details form",
+      "mandatory_for": [
+        "*"
+      ]
+    },
+    {
+      "code": "NO_INQUIRY",
+      "label_en": "No-inquiry / vigilance clearance certificate",
+      "mandatory_for": [
+        "SUPERANNUATION",
+        "RETIRING",
+        "INVALID",
+        "COMPENSATION",
+        "COMPULSORY",
+        "COMPASSIONATE"
+      ]
+    },
+    {
+      "code": "UNDERTAKING_REFUND",
+      "label_en": "Undertaking to refund excess payment",
+      "mandatory_for": [
+        "*"
+      ]
+    },
+    {
+      "code": "COURT_ORDER",
+      "label_en": "Court order (revision cases)",
+      "mandatory_for": []
+    }
+  ],
+  "dr_rate_revisions": {
+    "rule_key": "dr_rate",
+    "status": "CANDIDATE",
+    "note": "One revision per GR, back to 1996 so old pensions and arrears resolve by month. Older rates mirror the central series and are CANDIDATE (verify each Maharashtra GR); only the current 60% is confirmed by observation.",
+    "revisions": [
+      {
+        "value": 0,
+        "effective_from": "1996-01-01",
+        "effective_to": "1996-06-30",
+        "gr_ref": "[verify] DR series under the 5th PC (1996-2005)",
+        "status": "CANDIDATE",
+        "note": "5th PC series; from Apr 2004 includes 50% dearness pension (verify)"
+      },
+      {
+        "value": 0.04,
+        "effective_from": "1996-07-01",
+        "effective_to": "1996-12-31",
+        "gr_ref": "[verify] DR series under the 5th PC (1996-2005)",
+        "status": "CANDIDATE",
+        "note": "5th PC series; from Apr 2004 includes 50% dearness pension (verify)"
+      },
+      {
+        "value": 0.08,
+        "effective_from": "1997-01-01",
+        "effective_to": "1997-06-30",
+        "gr_ref": "[verify] DR series under the 5th PC (1996-2005)",
+        "status": "CANDIDATE",
+        "note": "5th PC series; from Apr 2004 includes 50% dearness pension (verify)"
+      },
+      {
+        "value": 0.13,
+        "effective_from": "1997-07-01",
+        "effective_to": "1997-12-31",
+        "gr_ref": "[verify] DR series under the 5th PC (1996-2005)",
+        "status": "CANDIDATE",
+        "note": "5th PC series; from Apr 2004 includes 50% dearness pension (verify)"
+      },
+      {
+        "value": 0.16,
+        "effective_from": "1998-01-01",
+        "effective_to": "1998-06-30",
+        "gr_ref": "[verify] DR series under the 5th PC (1996-2005)",
+        "status": "CANDIDATE",
+        "note": "5th PC series; from Apr 2004 includes 50% dearness pension (verify)"
+      },
+      {
+        "value": 0.22,
+        "effective_from": "1998-07-01",
+        "effective_to": "1998-12-31",
+        "gr_ref": "[verify] DR series under the 5th PC (1996-2005)",
+        "status": "CANDIDATE",
+        "note": "5th PC series; from Apr 2004 includes 50% dearness pension (verify)"
+      },
+      {
+        "value": 0.32,
+        "effective_from": "1999-01-01",
+        "effective_to": "1999-06-30",
+        "gr_ref": "[verify] DR series under the 5th PC (1996-2005)",
+        "status": "CANDIDATE",
+        "note": "5th PC series; from Apr 2004 includes 50% dearness pension (verify)"
+      },
+      {
+        "value": 0.37,
+        "effective_from": "1999-07-01",
+        "effective_to": "1999-12-31",
+        "gr_ref": "[verify] DR series under the 5th PC (1996-2005)",
+        "status": "CANDIDATE",
+        "note": "5th PC series; from Apr 2004 includes 50% dearness pension (verify)"
+      },
+      {
+        "value": 0.38,
+        "effective_from": "2000-01-01",
+        "effective_to": "2000-06-30",
+        "gr_ref": "[verify] DR series under the 5th PC (1996-2005)",
+        "status": "CANDIDATE",
+        "note": "5th PC series; from Apr 2004 includes 50% dearness pension (verify)"
+      },
+      {
+        "value": 0.41,
+        "effective_from": "2000-07-01",
+        "effective_to": "2000-12-31",
+        "gr_ref": "[verify] DR series under the 5th PC (1996-2005)",
+        "status": "CANDIDATE",
+        "note": "5th PC series; from Apr 2004 includes 50% dearness pension (verify)"
+      },
+      {
+        "value": 0.43,
+        "effective_from": "2001-01-01",
+        "effective_to": "2001-06-30",
+        "gr_ref": "[verify] DR series under the 5th PC (1996-2005)",
+        "status": "CANDIDATE",
+        "note": "5th PC series; from Apr 2004 includes 50% dearness pension (verify)"
+      },
+      {
+        "value": 0.45,
+        "effective_from": "2001-07-01",
+        "effective_to": "2001-12-31",
+        "gr_ref": "[verify] DR series under the 5th PC (1996-2005)",
+        "status": "CANDIDATE",
+        "note": "5th PC series; from Apr 2004 includes 50% dearness pension (verify)"
+      },
+      {
+        "value": 0.49,
+        "effective_from": "2002-01-01",
+        "effective_to": "2002-06-30",
+        "gr_ref": "[verify] DR series under the 5th PC (1996-2005)",
+        "status": "CANDIDATE",
+        "note": "5th PC series; from Apr 2004 includes 50% dearness pension (verify)"
+      },
+      {
+        "value": 0.52,
+        "effective_from": "2002-07-01",
+        "effective_to": "2002-12-31",
+        "gr_ref": "[verify] DR series under the 5th PC (1996-2005)",
+        "status": "CANDIDATE",
+        "note": "5th PC series; from Apr 2004 includes 50% dearness pension (verify)"
+      },
+      {
+        "value": 0.55,
+        "effective_from": "2003-01-01",
+        "effective_to": "2003-06-30",
+        "gr_ref": "[verify] DR series under the 5th PC (1996-2005)",
+        "status": "CANDIDATE",
+        "note": "5th PC series; from Apr 2004 includes 50% dearness pension (verify)"
+      },
+      {
+        "value": 0.59,
+        "effective_from": "2003-07-01",
+        "effective_to": "2003-12-31",
+        "gr_ref": "[verify] DR series under the 5th PC (1996-2005)",
+        "status": "CANDIDATE",
+        "note": "5th PC series; from Apr 2004 includes 50% dearness pension (verify)"
+      },
+      {
+        "value": 0.61,
+        "effective_from": "2004-01-01",
+        "effective_to": "2004-06-30",
+        "gr_ref": "[verify] DR series under the 5th PC (1996-2005)",
+        "status": "CANDIDATE",
+        "note": "5th PC series; from Apr 2004 includes 50% dearness pension (verify)"
+      },
+      {
+        "value": 0.64,
+        "effective_from": "2004-07-01",
+        "effective_to": "2004-12-31",
+        "gr_ref": "[verify] DR series under the 5th PC (1996-2005)",
+        "status": "CANDIDATE",
+        "note": "5th PC series; from Apr 2004 includes 50% dearness pension (verify)"
+      },
+      {
+        "value": 0.67,
+        "effective_from": "2005-01-01",
+        "effective_to": "2005-06-30",
+        "gr_ref": "[verify] DR series under the 5th PC (1996-2005)",
+        "status": "CANDIDATE",
+        "note": "5th PC series; from Apr 2004 includes 50% dearness pension (verify)"
+      },
+      {
+        "value": 0.71,
+        "effective_from": "2005-07-01",
+        "effective_to": "2005-12-31",
+        "gr_ref": "[verify] DR series under the 5th PC (1996-2005)",
+        "status": "CANDIDATE",
+        "note": "5th PC series; from Apr 2004 includes 50% dearness pension (verify)"
+      },
+      {
+        "value": 0,
+        "effective_from": "2006-01-01",
+        "effective_to": "2006-06-30",
+        "gr_ref": "[verify] DR series under the 6th PC (2006-2015)",
+        "status": "CANDIDATE",
+        "note": "6th PC series (verify)"
+      },
+      {
+        "value": 0.02,
+        "effective_from": "2006-07-01",
+        "effective_to": "2006-12-31",
+        "gr_ref": "[verify] DR series under the 6th PC (2006-2015)",
+        "status": "CANDIDATE",
+        "note": "6th PC series (verify)"
+      },
+      {
+        "value": 0.06,
+        "effective_from": "2007-01-01",
+        "effective_to": "2007-06-30",
+        "gr_ref": "[verify] DR series under the 6th PC (2006-2015)",
+        "status": "CANDIDATE",
+        "note": "6th PC series (verify)"
+      },
+      {
+        "value": 0.09,
+        "effective_from": "2007-07-01",
+        "effective_to": "2007-12-31",
+        "gr_ref": "[verify] DR series under the 6th PC (2006-2015)",
+        "status": "CANDIDATE",
+        "note": "6th PC series (verify)"
+      },
+      {
+        "value": 0.12,
+        "effective_from": "2008-01-01",
+        "effective_to": "2008-06-30",
+        "gr_ref": "[verify] DR series under the 6th PC (2006-2015)",
+        "status": "CANDIDATE",
+        "note": "6th PC series (verify)"
+      },
+      {
+        "value": 0.16,
+        "effective_from": "2008-07-01",
+        "effective_to": "2008-12-31",
+        "gr_ref": "[verify] DR series under the 6th PC (2006-2015)",
+        "status": "CANDIDATE",
+        "note": "6th PC series (verify)"
+      },
+      {
+        "value": 0.22,
+        "effective_from": "2009-01-01",
+        "effective_to": "2009-06-30",
+        "gr_ref": "[verify] DR series under the 6th PC (2006-2015)",
+        "status": "CANDIDATE",
+        "note": "6th PC series (verify)"
+      },
+      {
+        "value": 0.27,
+        "effective_from": "2009-07-01",
+        "effective_to": "2009-12-31",
+        "gr_ref": "[verify] DR series under the 6th PC (2006-2015)",
+        "status": "CANDIDATE",
+        "note": "6th PC series (verify)"
+      },
+      {
+        "value": 0.35,
+        "effective_from": "2010-01-01",
+        "effective_to": "2010-06-30",
+        "gr_ref": "[verify] DR series under the 6th PC (2006-2015)",
+        "status": "CANDIDATE",
+        "note": "6th PC series (verify)"
+      },
+      {
+        "value": 0.45,
+        "effective_from": "2010-07-01",
+        "effective_to": "2010-12-31",
+        "gr_ref": "[verify] DR series under the 6th PC (2006-2015)",
+        "status": "CANDIDATE",
+        "note": "6th PC series (verify)"
+      },
+      {
+        "value": 0.51,
+        "effective_from": "2011-01-01",
+        "effective_to": "2011-06-30",
+        "gr_ref": "[verify] DR series under the 6th PC (2006-2015)",
+        "status": "CANDIDATE",
+        "note": "6th PC series (verify)"
+      },
+      {
+        "value": 0.58,
+        "effective_from": "2011-07-01",
+        "effective_to": "2011-12-31",
+        "gr_ref": "[verify] DR series under the 6th PC (2006-2015)",
+        "status": "CANDIDATE",
+        "note": "6th PC series (verify)"
+      },
+      {
+        "value": 0.65,
+        "effective_from": "2012-01-01",
+        "effective_to": "2012-06-30",
+        "gr_ref": "[verify] DR series under the 6th PC (2006-2015)",
+        "status": "CANDIDATE",
+        "note": "6th PC series (verify)"
+      },
+      {
+        "value": 0.72,
+        "effective_from": "2012-07-01",
+        "effective_to": "2012-12-31",
+        "gr_ref": "[verify] DR series under the 6th PC (2006-2015)",
+        "status": "CANDIDATE",
+        "note": "6th PC series (verify)"
+      },
+      {
+        "value": 0.8,
+        "effective_from": "2013-01-01",
+        "effective_to": "2013-06-30",
+        "gr_ref": "[verify] DR series under the 6th PC (2006-2015)",
+        "status": "CANDIDATE",
+        "note": "6th PC series (verify)"
+      },
+      {
+        "value": 0.9,
+        "effective_from": "2013-07-01",
+        "effective_to": "2013-12-31",
+        "gr_ref": "[verify] DR series under the 6th PC (2006-2015)",
+        "status": "CANDIDATE",
+        "note": "6th PC series (verify)"
+      },
+      {
+        "value": 1.0,
+        "effective_from": "2014-01-01",
+        "effective_to": "2014-06-30",
+        "gr_ref": "[verify] DR series under the 6th PC (2006-2015)",
+        "status": "CANDIDATE",
+        "note": "6th PC series (verify)"
+      },
+      {
+        "value": 1.07,
+        "effective_from": "2014-07-01",
+        "effective_to": "2014-12-31",
+        "gr_ref": "[verify] DR series under the 6th PC (2006-2015)",
+        "status": "CANDIDATE",
+        "note": "6th PC series (verify)"
+      },
+      {
+        "value": 1.13,
+        "effective_from": "2015-01-01",
+        "effective_to": "2015-06-30",
+        "gr_ref": "[verify] DR series under the 6th PC (2006-2015)",
+        "status": "CANDIDATE",
+        "note": "6th PC series (verify)"
+      },
+      {
+        "value": 1.19,
+        "effective_from": "2015-07-01",
+        "effective_to": "2015-12-31",
+        "gr_ref": "[verify] DR series under the 6th PC (2006-2015)",
+        "status": "CANDIDATE",
+        "note": "6th PC series (verify)"
+      },
+      {
+        "value": 0,
+        "effective_from": "2016-01-01",
+        "effective_to": "2016-06-30",
+        "gr_ref": "[verify] DR series under the 7th PC (2016 to Jun 2024)",
+        "status": "CANDIDATE",
+        "note": "7th PC series; 17% held from Jan 2020 to Jun 2021 (COVID freeze), verify"
+      },
+      {
+        "value": 0.02,
+        "effective_from": "2016-07-01",
+        "effective_to": "2016-12-31",
+        "gr_ref": "[verify] DR series under the 7th PC (2016 to Jun 2024)",
+        "status": "CANDIDATE",
+        "note": "7th PC series; 17% held from Jan 2020 to Jun 2021 (COVID freeze), verify"
+      },
+      {
+        "value": 0.04,
+        "effective_from": "2017-01-01",
+        "effective_to": "2017-06-30",
+        "gr_ref": "[verify] DR series under the 7th PC (2016 to Jun 2024)",
+        "status": "CANDIDATE",
+        "note": "7th PC series; 17% held from Jan 2020 to Jun 2021 (COVID freeze), verify"
+      },
+      {
+        "value": 0.05,
+        "effective_from": "2017-07-01",
+        "effective_to": "2017-12-31",
+        "gr_ref": "[verify] DR series under the 7th PC (2016 to Jun 2024)",
+        "status": "CANDIDATE",
+        "note": "7th PC series; 17% held from Jan 2020 to Jun 2021 (COVID freeze), verify"
+      },
+      {
+        "value": 0.07,
+        "effective_from": "2018-01-01",
+        "effective_to": "2018-06-30",
+        "gr_ref": "[verify] DR series under the 7th PC (2016 to Jun 2024)",
+        "status": "CANDIDATE",
+        "note": "7th PC series; 17% held from Jan 2020 to Jun 2021 (COVID freeze), verify"
+      },
+      {
+        "value": 0.09,
+        "effective_from": "2018-07-01",
+        "effective_to": "2018-12-31",
+        "gr_ref": "[verify] DR series under the 7th PC (2016 to Jun 2024)",
+        "status": "CANDIDATE",
+        "note": "7th PC series; 17% held from Jan 2020 to Jun 2021 (COVID freeze), verify"
+      },
+      {
+        "value": 0.12,
+        "effective_from": "2019-01-01",
+        "effective_to": "2019-06-30",
+        "gr_ref": "[verify] DR series under the 7th PC (2016 to Jun 2024)",
+        "status": "CANDIDATE",
+        "note": "7th PC series; 17% held from Jan 2020 to Jun 2021 (COVID freeze), verify"
+      },
+      {
+        "value": 0.17,
+        "effective_from": "2019-07-01",
+        "effective_to": "2021-06-30",
+        "gr_ref": "[verify] DR series under the 7th PC (2016 to Jun 2024)",
+        "status": "CANDIDATE",
+        "note": "7th PC series; 17% held from Jan 2020 to Jun 2021 (COVID freeze), verify"
+      },
+      {
+        "value": 0.31,
+        "effective_from": "2021-07-01",
+        "effective_to": "2021-12-31",
+        "gr_ref": "[verify] DR series under the 7th PC (2016 to Jun 2024)",
+        "status": "CANDIDATE",
+        "note": "7th PC series; 17% held from Jan 2020 to Jun 2021 (COVID freeze), verify"
+      },
+      {
+        "value": 0.34,
+        "effective_from": "2022-01-01",
+        "effective_to": "2022-06-30",
+        "gr_ref": "[verify] DR series under the 7th PC (2016 to Jun 2024)",
+        "status": "CANDIDATE",
+        "note": "7th PC series; 17% held from Jan 2020 to Jun 2021 (COVID freeze), verify"
+      },
+      {
+        "value": 0.38,
+        "effective_from": "2022-07-01",
+        "effective_to": "2022-12-31",
+        "gr_ref": "[verify] DR series under the 7th PC (2016 to Jun 2024)",
+        "status": "CANDIDATE",
+        "note": "7th PC series; 17% held from Jan 2020 to Jun 2021 (COVID freeze), verify"
+      },
+      {
+        "value": 0.42,
+        "effective_from": "2023-01-01",
+        "effective_to": "2023-06-30",
+        "gr_ref": "[verify] DR series under the 7th PC (2016 to Jun 2024)",
+        "status": "CANDIDATE",
+        "note": "7th PC series; 17% held from Jan 2020 to Jun 2021 (COVID freeze), verify"
+      },
+      {
+        "value": 0.46,
+        "effective_from": "2023-07-01",
+        "effective_to": "2023-12-31",
+        "gr_ref": "[verify] DR series under the 7th PC (2016 to Jun 2024)",
+        "status": "CANDIDATE",
+        "note": "7th PC series; 17% held from Jan 2020 to Jun 2021 (COVID freeze), verify"
+      },
+      {
+        "value": 0.5,
+        "effective_from": "2024-01-01",
+        "effective_to": "2024-06-30",
+        "gr_ref": "[verify] DR series under the 7th PC (2016 to Jun 2024)",
+        "status": "CANDIDATE",
+        "note": "7th PC series; 17% held from Jan 2020 to Jun 2021 (COVID freeze), verify"
+      },
+      {
+        "value": 0.53,
+        "effective_from": "2024-07-01",
+        "effective_to": "2024-12-31",
+        "gr_ref": "[verify] DR 53% from 1 Jul 2024",
+        "status": "CANDIDATE"
+      },
+      {
+        "value": 0.55,
+        "effective_from": "2025-01-01",
+        "effective_to": "2025-06-30",
+        "gr_ref": "[verify] DR 55% from 1 Jan 2025",
+        "status": "CANDIDATE"
+      },
+      {
+        "value": 0.58,
+        "effective_from": "2025-07-01",
+        "effective_to": "2025-12-31",
+        "gr_ref": "[verify] DR 58% from 1 Jul 2025",
+        "status": "CANDIDATE"
+      },
+      {
+        "value": 0.6,
+        "effective_from": "2026-01-01",
+        "effective_to": null,
+        "gr_ref": "[GR no. to confirm] DR 60% from 1 Jan 2026",
+        "status": "CONFIRMED_OBS",
+        "note": "Observed on the ZP bill"
+      }
+    ]
+  },
+  "document_types_note": "mandatory_for: pension categories for which the document must be marked received before a case can be submitted ('*' = every category). DRAFT defaults from the domain brief (story 1.10); tenants change them in config. TMC to confirm the list (Q-39).",
+  "intake_config": {
+    "note": "Default case intake for Maharashtra local bodies (story 1.10, D-19): which fields are shown and for which categories each is mandatory. A field not listed is shown and optional. Tenants override field by field in Settings > Case intake. DRAFT until a tenant confirms its papers.",
+    "fields": {
+      "case.employeeNo": {
+        "requiredFor": [
+          "*"
+        ]
+      },
+      "header.scheme": {
+        "requiredFor": [
+          "*"
+        ]
+      },
+      "header.payCommissionCode": {
+        "requiredFor": [
+          "*"
+        ]
+      },
+      "header.applicationDate": {
+        "requiredFor": [
+          "*"
+        ]
+      },
+      "personal.dobProofType": {
+        "requiredFor": [
+          "*"
+        ]
+      },
+      "personal.mobile": {
+        "requiredFor": [
+          "*"
+        ]
+      },
+      "personal.presentAddress": {
+        "requiredFor": [
+          "*"
+        ]
+      },
+      "personal.postRetirementAddress": {
+        "requiredFor": [
+          "*"
+        ]
+      },
+      "service.dateOfFirstAppointment": {
+        "requiredFor": [
+          "*"
+        ]
+      },
+      "service.appointmentNature": {
+        "requiredFor": [
+          "*"
+        ]
+      },
+      "service.group": {
+        "requiredFor": [
+          "*"
+        ]
+      },
+      "pay.levelCode": {
+        "requiredFor": [
+          "*"
+        ]
+      },
+      "pay.basicPay": {
+        "requiredFor": [
+          "*"
+        ]
+      },
+      "pay.lpcNo": {
+        "requiredFor": [
+          "*"
+        ]
+      },
+      "pay.lpcDate": {
+        "requiredFor": [
+          "*"
+        ]
+      },
+      "pay.months": {
+        "requiredFor": [
+          "*"
+        ]
+      },
+      "family.members": {
+        "requiredFor": [
+          "*"
+        ]
+      },
+      "bank.bankName": {
+        "requiredFor": [
+          "*"
+        ]
+      },
+      "bank.branch": {
+        "requiredFor": [
+          "*"
+        ]
+      },
+      "bank.ifsc": {
+        "requiredFor": [
+          "*"
+        ]
+      },
+      "bank.accountLast4": {
+        "requiredFor": [
+          "*"
+        ]
+      },
+      "personal.fatherOrHusbandName": {
+        "requiredFor": [
+          "SUPERANNUATION",
+          "RETIRING",
+          "INVALID",
+          "COMPENSATION",
+          "COMPULSORY",
+          "COMPASSIONATE"
+        ]
+      },
+      "personal.heightCm": {
+        "requiredFor": [
+          "SUPERANNUATION",
+          "RETIRING",
+          "INVALID",
+          "COMPENSATION",
+          "COMPULSORY",
+          "COMPASSIONATE"
+        ]
+      },
+      "personal.identificationMark1": {
+        "requiredFor": [
+          "SUPERANNUATION",
+          "RETIRING",
+          "INVALID",
+          "COMPENSATION",
+          "COMPULSORY",
+          "COMPASSIONATE"
+        ]
+      },
+      "personal.identificationMark2": {
+        "requiredFor": [
+          "SUPERANNUATION",
+          "RETIRING",
+          "INVALID",
+          "COMPENSATION",
+          "COMPULSORY",
+          "COMPASSIONATE"
+        ]
+      },
+      "family.nomination": {
+        "requiredFor": [
+          "SUPERANNUATION",
+          "RETIRING",
+          "INVALID",
+          "COMPENSATION",
+          "COMPULSORY",
+          "COMPASSIONATE"
+        ]
+      },
+      "commutation.opted": {
+        "requiredFor": [
+          "SUPERANNUATION",
+          "RETIRING",
+          "INVALID",
+          "COMPENSATION",
+          "COMPULSORY",
+          "COMPASSIONATE"
+        ]
+      },
+      "service.exitOrderNo": {
+        "requiredFor": [
+          "RETIRING",
+          "COMPULSORY"
+        ]
+      },
+      "service.exitOrderDate": {
+        "requiredFor": [
+          "RETIRING",
+          "COMPULSORY"
+        ]
+      },
+      "service.vrsNoticeDate": {
+        "requiredFor": [
+          "RETIRING"
+        ]
+      },
+      "service.medicalBoardCertNo": {
+        "requiredFor": [
+          "INVALID"
+        ]
+      },
+      "service.medicalBoardDate": {
+        "requiredFor": [
+          "INVALID"
+        ]
+      },
+      "personal.sevaarthId": {
+        "visible": false
+      }
+    },
+    "settings": {
+      "guardianBelowAge": 18,
+      "nominationMustTotal100": true,
+      "pendingDuesBlockSubmit": true,
+      "proceedingsBlockSubmit": false
+    }
+  }
+}

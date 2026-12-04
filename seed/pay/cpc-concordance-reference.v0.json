@@ -1,0 +1,620 @@
+{
+  "master": "cpc-concordance-reference",
+  "version": "0.1.0",
+  "source": "Maharashtra central concordance table (user CSV 2 Dec 2026); verify against Revised Pay Rules.",
+  "confidence": "VERIFY",
+  "rows": [
+    {
+      "sn": 1,
+      "pc4Scale": "750-12-870-14-940",
+      "pc5Grade": "S-1",
+      "pc5Scale": "2550-55-2660-60-3200",
+      "pc6PayBand": "-1S",
+      "pc6BandRange": "4440-7440",
+      "pc6GradePay": 1300,
+      "pc7Level": "1",
+      "pc7PayRange": "18000-56900",
+      "levelByCommission": {
+        "4PC": "750-12-870-14-940",
+        "5PC": "2550-55-2660-60-3200",
+        "6PC": "PB-1S/1300",
+        "7PC": "1"
+      }
+    },
+    {
+      "sn": 2,
+      "pc4Scale": "775-12-871-12-1025",
+      "pc5Grade": "S-2",
+      "pc5Scale": "2610-60-3150-65-3540",
+      "pc6PayBand": "-1S",
+      "pc6BandRange": "4440-7440",
+      "pc6GradePay": 1400,
+      "pc7Level": "1",
+      "pc7PayRange": "18000-56900",
+      "levelByCommission": {
+        "4PC": "775-12-871-12-1025",
+        "5PC": "2610-60-3150-65-3540",
+        "6PC": "PB-1S/1400",
+        "7PC": "1"
+      }
+    },
+    {
+      "sn": 3,
+      "pc4Scale": "775-12-871-14-955-15-1030-20-1150",
+      "pc5Grade": "S-2A",
+      "pc5Scale": "2610-60-2910-65-3300-70-4000",
+      "pc6PayBand": "-1S",
+      "pc6BandRange": "4440-7440",
+      "pc6GradePay": 1600,
+      "pc7Level": "1",
+      "pc7PayRange": "18000-56900",
+      "levelByCommission": {
+        "4PC": "775-12-871-14-955-15-1030-20-1150",
+        "5PC": "2610-60-2910-65-3300-70-4000",
+        "6PC": "PB-1S/1600",
+        "7PC": "1"
+      }
+    },
+    {
+      "sn": 4,
+      "pc4Scale": "800-15-1010-20-1150",
+      "pc5Grade": "S-3",
+      "pc5Scale": "2650-65-3300-70-4000",
+      "pc6PayBand": "-1S",
+      "pc6BandRange": "4440-7440",
+      "pc6GradePay": 1650,
+      "pc7Level": "1",
+      "pc7PayRange": "18000-56900",
+      "levelByCommission": {
+        "4PC": "800-15-1010-20-1150",
+        "5PC": "2650-65-3300-70-4000",
+        "6PC": "PB-1S/1650",
+        "7PC": "1"
+      }
+    },
+    {
+      "sn": 5,
+      "pc4Scale": "825-15-900-20-1200; 950-20-1150-25-1400",
+      "pc5Grade": "S-4",
+      "pc5Scale": "2750-70-3800-75-4400",
+      "pc6PayBand": "PB-1",
+      "pc6BandRange": "5200-20200",
+      "pc6GradePay": 1800,
+      "pc7Level": "1",
+      "pc7PayRange": "18000-56900",
+      "levelByCommission": {
+        "4PC": "825-15-900-20-1200",
+        "5PC": "2750-70-3800-75-4400",
+        "6PC": "PB-1/1800",
+        "7PC": "1"
+      }
+    },
+    {
+      "sn": 6,
+      "pc4Scale": "950-20-1150-25-1500; 1150-25-1500",
+      "pc5Grade": "SS-5",
+      "pc5Scale": "3050-75-3950-80-4590",
+      "pc6PayBand": "PB-1",
+      "pc6BandRange": "5200-20200",
+      "pc6GradePay": 1900,
+      "pc7Level": "2",
+      "pc7PayRange": "19900-63200",
+      "levelByCommission": {
+        "4PC": "950-20-1150-25-1500",
+        "5PC": "3050-75-3950-80-4590",
+        "6PC": "PB-1/1900",
+        "7PC": "2"
+      }
+    },
+    {
+      "sn": 7,
+      "pc4Scale": "975-25-1150-30-1540; 975-25-1150-30-1660",
+      "pc5Grade": "S-6",
+      "pc5Scale": "3200-85-4900",
+      "pc6PayBand": "PB-1",
+      "pc6BandRange": "5200-20200",
+      "pc6GradePay": 2000,
+      "pc7Level": "3",
+      "pc7PayRange": "21700-69100",
+      "levelByCommission": {
+        "4PC": "975-25-1150-30-1540",
+        "5PC": "3200-85-4900",
+        "6PC": "PB-1/2000",
+        "7PC": "3"
+      }
+    },
+    {
+      "sn": 8,
+      "pc4Scale": "1200-30-1440-30-1800; 1200-30-1560-40-2040; 1320-30-1560-40-2040",
+      "pc5Grade": "S-7",
+      "pc5Scale": "4000-100-6000",
+      "pc6PayBand": "PB-1",
+      "pc6BandRange": "5200-20200",
+      "pc6GradePay": 2400,
+      "pc7Level": "4",
+      "pc7PayRange": "25500-81100",
+      "levelByCommission": {
+        "4PC": "1200-30-1440-30-1800",
+        "5PC": "4000-100-6000",
+        "6PC": "PB-1/2400",
+        "7PC": "4"
+      }
+    },
+    {
+      "sn": 9,
+      "pc4Scale": "1350-30-1440-40-1800-50-2200; 1400-40-1800-50-2300; 1400-40-1600-50-2300-60-2600",
+      "pc5Grade": "S-8",
+      "pc5Scale": "4500-125-7000",
+      "pc6PayBand": "PB-1",
+      "pc6BandRange": "5200-20200",
+      "pc6GradePay": 2800,
+      "pc7Level": "5",
+      "pc7PayRange": "29200-92300",
+      "levelByCommission": {
+        "4PC": "1350-30-1440-40-1800-50-2200",
+        "5PC": "4500-125-7000",
+        "6PC": "PB-1/2800",
+        "7PC": "5"
+      }
+    },
+    {
+      "sn": 10,
+      "pc4Scale": "1600-50-2300-60-2660",
+      "pc5Grade": "S-9",
+      "pc5Scale": "5000-150-8000",
+      "pc6PayBand": "PB-2",
+      "pc6BandRange": "9300-34800",
+      "pc6GradePay": 4200,
+      "pc7Level": "6",
+      "pc7PayRange": "35400-112400",
+      "levelByCommission": {
+        "4PC": "1600-50-2300-60-2660",
+        "5PC": "5000-150-8000",
+        "6PC": "PB-2/4200",
+        "7PC": "6"
+      }
+    },
+    {
+      "sn": 11,
+      "pc4Scale": "1640-60-2600-75-2900",
+      "pc5Grade": "S-10",
+      "pc5Scale": "5500-175-9000",
+      "pc6PayBand": "PB-2",
+      "pc6BandRange": "9300-34800",
+      "pc6GradePay": 4200,
+      "pc7Level": "6",
+      "pc7PayRange": "35400-112400",
+      "levelByCommission": {
+        "4PC": "1640-60-2600-75-2900",
+        "5PC": "5500-175-9000",
+        "6PC": "PB-2/4200",
+        "7PC": "6"
+      }
+    },
+    {
+      "sn": 12,
+      "pc4Scale": "2000-60-2120; 2000-60-2300-75-3200",
+      "pc5Grade": "S-11",
+      "pc5Scale": "6500-200-6900",
+      "pc6PayBand": "PB-2",
+      "pc6BandRange": "9300-34800",
+      "pc6GradePay": 4200,
+      "pc7Level": "6",
+      "pc7PayRange": "35400-112400",
+      "levelByCommission": {
+        "4PC": "2000-60-2120",
+        "5PC": "6500-200-6900",
+        "6PC": "PB-2/4200",
+        "7PC": "6"
+      }
+    },
+    {
+      "sn": 13,
+      "pc4Scale": "2000-60-2300-75-3200-100-3500; 2375-75-3200-100-3500",
+      "pc5Grade": "S-12",
+      "pc5Scale": "6500-200-10500",
+      "pc6PayBand": "PB-2",
+      "pc6BandRange": "9300-34800",
+      "pc6GradePay": 4200,
+      "pc7Level": "6",
+      "pc7PayRange": "35400-112400",
+      "levelByCommission": {
+        "4PC": "2000-60-2300-75-3200-100-3500",
+        "5PC": "6500-200-10500",
+        "6PC": "PB-2/4200",
+        "7PC": "6"
+      }
+    },
+    {
+      "sn": 14,
+      "pc4Scale": "2375-75-3200-100-3500-125-3750",
+      "pc5Grade": "S-13",
+      "pc5Scale": "7450-225-11500",
+      "pc6PayBand": "PB-2",
+      "pc6BandRange": "9300-34800",
+      "pc6GradePay": 4600,
+      "pc7Level": "7",
+      "pc7PayRange": "44900-142400",
+      "levelByCommission": {
+        "4PC": "2375-75-3200-100-3500-125-3750",
+        "5PC": "7450-225-11500",
+        "6PC": "PB-2/4600",
+        "7PC": "7"
+      }
+    },
+    {
+      "sn": 15,
+      "pc4Scale": "2500-4000; 2200-75-2800-100-4000",
+      "pc5Grade": "S-14",
+      "pc5Scale": "7500-250-12000",
+      "pc6PayBand": "PB-2",
+      "pc6BandRange": "9300-34800",
+      "pc6GradePay": 4800,
+      "pc7Level": "8",
+      "pc7PayRange": "47600-151100",
+      "levelByCommission": {
+        "4PC": "2500-4000",
+        "5PC": "7500-250-12000",
+        "6PC": "PB-2/4800",
+        "7PC": "8"
+      }
+    },
+    {
+      "sn": 16,
+      "pc4Scale": "2200-75-2800-100-4000; 2300-100-2800",
+      "pc5Grade": "S-15",
+      "pc5Scale": "8000-275-13500",
+      "pc6PayBand": "PB-2",
+      "pc6BandRange": "9300-34800",
+      "pc6GradePay": 5400,
+      "pc7Level": "9",
+      "pc7PayRange": "53100-167800",
+      "levelByCommission": {
+        "4PC": "2200-75-2800-100-4000",
+        "5PC": "8000-275-13500",
+        "6PC": "PB-2/5400",
+        "7PC": "9"
+      }
+    },
+    {
+      "sn": 17,
+      "pc4Scale": "2200-75-2800-100-4000",
+      "pc5Grade": "New Scale (Group A Entry)",
+      "pc5Scale": "8000-275-13500",
+      "pc6PayBand": "PB-3",
+      "pc6BandRange": "15600-39100",
+      "pc6GradePay": 5400,
+      "pc7Level": "10",
+      "pc7PayRange": "56100-177500",
+      "levelByCommission": {
+        "4PC": "2200-75-2800-100-4000",
+        "5PC": "8000-275-13500",
+        "6PC": "PB-3/5400",
+        "7PC": "10"
+      }
+    },
+    {
+      "sn": 18,
+      "pc4Scale": "2630 (Fixed)",
+      "pc5Grade": "S-16",
+      "pc5Scale": "9000",
+      "pc6PayBand": "PB-3",
+      "pc6BandRange": "15600-39100",
+      "pc6GradePay": 5400,
+      "pc7Level": "10",
+      "pc7PayRange": "56100-177500",
+      "levelByCommission": {
+        "4PC": "2630 (Fixed)",
+        "5PC": "9000",
+        "6PC": "PB-3/5400",
+        "7PC": "10"
+      }
+    },
+    {
+      "sn": 19,
+      "pc4Scale": "2630-75-2780",
+      "pc5Grade": "S-17",
+      "pc5Scale": "9000-275-9550",
+      "pc6PayBand": "PB-3",
+      "pc6BandRange": "15600-39100",
+      "pc6GradePay": 5400,
+      "pc7Level": "10",
+      "pc7PayRange": "56100-177500",
+      "levelByCommission": {
+        "4PC": "2630-75-2780",
+        "5PC": "9000-275-9550",
+        "6PC": "PB-3/5400",
+        "7PC": "10"
+      }
+    },
+    {
+      "sn": 20,
+      "pc4Scale": "3150-100-3350",
+      "pc5Grade": "S-18",
+      "pc5Scale": "10325-325-10975",
+      "pc6PayBand": "PB-3",
+      "pc6BandRange": "15600-39100",
+      "pc6GradePay": 6600,
+      "pc7Level": "11",
+      "pc7PayRange": "67700-208700",
+      "levelByCommission": {
+        "4PC": "3150-100-3350",
+        "5PC": "10325-325-10975",
+        "6PC": "PB-3/6600",
+        "7PC": "11"
+      }
+    },
+    {
+      "sn": 21,
+      "pc4Scale": "3000-125-3625; 3000-100-3500-125-4500; 3000-100-3500-125-5000",
+      "pc5Grade": "S-19",
+      "pc5Scale": "10000-325-15200",
+      "pc6PayBand": "PB-3",
+      "pc6BandRange": "15600-39100",
+      "pc6GradePay": 6600,
+      "pc7Level": "11",
+      "pc7PayRange": "67700-208700",
+      "levelByCommission": {
+        "4PC": "3000-125-3625",
+        "5PC": "10000-325-15200",
+        "6PC": "PB-3/6600",
+        "7PC": "11"
+      }
+    },
+    {
+      "sn": 22,
+      "pc4Scale": "3200-100-3700-125-4700; 3700-150-4450",
+      "pc5Grade": "S-20",
+      "pc5Scale": "10650-325-15850",
+      "pc6PayBand": "PB-3",
+      "pc6BandRange": "15600-39100",
+      "pc6GradePay": 6600,
+      "pc7Level": "11",
+      "pc7PayRange": "67700-208700",
+      "levelByCommission": {
+        "4PC": "3200-100-3700-125-4700",
+        "5PC": "10650-325-15850",
+        "6PC": "PB-3/6600",
+        "7PC": "11"
+      }
+    },
+    {
+      "sn": 23,
+      "pc4Scale": "3700-125-4700-150-5000",
+      "pc5Grade": "S-21",
+      "pc5Scale": "12000-375-16500",
+      "pc6PayBand": "PB-3",
+      "pc6BandRange": "15600-39100",
+      "pc6GradePay": 7600,
+      "pc7Level": "12",
+      "pc7PayRange": "78800-209200",
+      "levelByCommission": {
+        "4PC": "3700-125-4700-150-5000",
+        "5PC": "12000-375-16500",
+        "6PC": "PB-3/7600",
+        "7PC": "12"
+      }
+    },
+    {
+      "sn": 24,
+      "pc4Scale": "3950-125-4700-150-5000",
+      "pc5Grade": "S-22",
+      "pc5Scale": "12750-375-16500",
+      "pc6PayBand": "PB-3",
+      "pc6BandRange": "15600-39100",
+      "pc6GradePay": 7600,
+      "pc7Level": "12",
+      "pc7PayRange": "78800-209200",
+      "levelByCommission": {
+        "4PC": "3950-125-4700-150-5000",
+        "5PC": "12750-375-16500",
+        "6PC": "PB-3/7600",
+        "7PC": "12"
+      }
+    },
+    {
+      "sn": 25,
+      "pc4Scale": "3700-125-4950-150-5700; 4100-125-4850-150-5300",
+      "pc5Grade": "S-23",
+      "pc5Scale": "12000-375-18000",
+      "pc6PayBand": "PB-3",
+      "pc6BandRange": "15600-39100",
+      "pc6GradePay": 7600,
+      "pc7Level": "12",
+      "pc7PayRange": "78800-209200",
+      "levelByCommission": {
+        "4PC": "3700-125-4950-150-5700",
+        "5PC": "12000-375-18000",
+        "6PC": "PB-3/7600",
+        "7PC": "12"
+      }
+    },
+    {
+      "sn": 26,
+      "pc4Scale": "4500-150-5700",
+      "pc5Grade": "S-24",
+      "pc5Scale": "14300-400-18300",
+      "pc6PayBand": "PB-4",
+      "pc6BandRange": "37400-67000",
+      "pc6GradePay": 8700,
+      "pc7Level": "13",
+      "pc7PayRange": "123100-215900",
+      "levelByCommission": {
+        "4PC": "4500-150-5700",
+        "5PC": "14300-400-18300",
+        "6PC": "PB-4/8700",
+        "7PC": "13"
+      }
+    },
+    {
+      "sn": 27,
+      "pc4Scale": "4800-150-5700; 5100-150-5700",
+      "pc5Grade": "S-25",
+      "pc5Scale": "15100-400-18300",
+      "pc6PayBand": "PB-4",
+      "pc6BandRange": "37400-67000",
+      "pc6GradePay": 8700,
+      "pc7Level": "13",
+      "pc7PayRange": "123100-215900",
+      "levelByCommission": {
+        "4PC": "4800-150-5700",
+        "5PC": "15100-400-18300",
+        "6PC": "PB-4/8700",
+        "7PC": "13"
+      }
+    },
+    {
+      "sn": 28,
+      "pc4Scale": "5100-150-6150; 5100-150-5700-200-6300",
+      "pc5Grade": "S-26",
+      "pc5Scale": "16400-450-20000",
+      "pc6PayBand": "PB-4",
+      "pc6BandRange": "37400-67000",
+      "pc6GradePay": 8900,
+      "pc7Level": "13-A",
+      "pc7PayRange": "131100-216600",
+      "levelByCommission": {
+        "4PC": "5100-150-6150",
+        "5PC": "16400-450-20000",
+        "6PC": "PB-4/8900",
+        "7PC": "13-A"
+      }
+    },
+    {
+      "sn": 29,
+      "pc4Scale": "5100-150-6300-200-6700",
+      "pc5Grade": "S-27",
+      "pc5Scale": "16400-450-20900",
+      "pc6PayBand": "PB-4",
+      "pc6BandRange": "37400-67000",
+      "pc6GradePay": 8900,
+      "pc7Level": "13-A",
+      "pc7PayRange": "131100-216600",
+      "levelByCommission": {
+        "4PC": "5100-150-6300-200-6700",
+        "5PC": "16400-450-20900",
+        "6PC": "PB-4/8900",
+        "7PC": "13-A"
+      }
+    },
+    {
+      "sn": 30,
+      "pc4Scale": "4500-150-5700-200-7300; 5900-200-6700",
+      "pc5Grade": "S-28",
+      "pc5Scale": "14300-450-22400",
+      "pc6PayBand": "PB-4",
+      "pc6BandRange": "37400-67000",
+      "pc6GradePay": 10000,
+      "pc7Level": "14",
+      "pc7PayRange": "144200-218200",
+      "levelByCommission": {
+        "4PC": "4500-150-5700-200-7300",
+        "5PC": "14300-450-22400",
+        "6PC": "PB-4/10000",
+        "7PC": "14"
+      }
+    },
+    {
+      "sn": 31,
+      "pc4Scale": "5900-200-6700; 5900-200-7300",
+      "pc5Grade": "S-29",
+      "pc5Scale": "18400-500-22400",
+      "pc6PayBand": "PB-4",
+      "pc6BandRange": "37400-67000",
+      "pc6GradePay": 10000,
+      "pc7Level": "14",
+      "pc7PayRange": "144200-218200",
+      "levelByCommission": {
+        "4PC": "5900-200-6700",
+        "5PC": "18400-500-22400",
+        "6PC": "PB-4/10000",
+        "7PC": "14"
+      }
+    },
+    {
+      "sn": 32,
+      "pc4Scale": "7300-100-7600",
+      "pc5Grade": "S-30",
+      "pc5Scale": "22400-525-24500",
+      "pc6PayBand": "HAG Scale",
+      "pc6BandRange": "67000-79000",
+      "pc6GradePay": null,
+      "pc7Level": "15",
+      "pc7PayRange": "182200-224100",
+      "levelByCommission": {
+        "4PC": "7300-100-7600",
+        "5PC": "22400-525-24500",
+        "6PC": "HAG",
+        "7PC": "15"
+      }
+    },
+    {
+      "sn": 33,
+      "pc4Scale": "7300-200-7500-250-8000",
+      "pc5Grade": "S-31",
+      "pc5Scale": "22400-600-26000",
+      "pc6PayBand": "HAG+ Scale",
+      "pc6BandRange": "75500-80000",
+      "pc6GradePay": null,
+      "pc7Level": "16",
+      "pc7PayRange": "205400-224400",
+      "levelByCommission": {
+        "4PC": "7300-200-7500-250-8000",
+        "5PC": "22400-600-26000",
+        "6PC": "HAG+",
+        "7PC": "16"
+      }
+    },
+    {
+      "sn": 34,
+      "pc4Scale": "7600/- (Fixed); 7600-100-8000",
+      "pc5Grade": "S-32",
+      "pc5Scale": "24050-650-26000",
+      "pc6PayBand": "HAG+ Scale",
+      "pc6BandRange": "75500-80000",
+      "pc6GradePay": null,
+      "pc7Level": "16",
+      "pc7PayRange": "205400-224400",
+      "levelByCommission": {
+        "4PC": "7600/- (Fixed)",
+        "5PC": "24050-650-26000",
+        "6PC": "HAG+",
+        "7PC": "16"
+      }
+    },
+    {
+      "sn": 35,
+      "pc4Scale": "8000/- (Fixed)",
+      "pc5Grade": "S-33",
+      "pc5Scale": "26000/- (Fixed)",
+      "pc6PayBand": "Apex Scale",
+      "pc6BandRange": "80000/- (Fixed)",
+      "pc6GradePay": null,
+      "pc7Level": "17",
+      "pc7PayRange": "225000/- (Fixed)",
+      "levelByCommission": {
+        "4PC": "8000/- (Fixed)",
+        "5PC": "26000/- (Fixed)",
+        "6PC": "Apex",
+        "7PC": "17"
+      }
+    },
+    {
+      "sn": 36,
+      "pc4Scale": "9000/- (Fixed)",
+      "pc5Grade": "S-34",
+      "pc5Scale": "30000/- (Fixed)",
+      "pc6PayBand": "Cabinet Secretary",
+      "pc6BandRange": "90000/- (Fixed)",
+      "pc6GradePay": null,
+      "pc7Level": "18",
+      "pc7PayRange": "250000/- (Fixed)",
+      "levelByCommission": {
+        "4PC": "9000/- (Fixed)",
+        "5PC": "30000/- (Fixed)",
+        "6PC": "Cabinet_Secretary",
+        "7PC": "18"
+      }
+    }
+  ]
+}

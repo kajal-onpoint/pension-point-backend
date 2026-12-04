@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.next/
+.turbo/
+coverage/
+playwright-report/
+test-results/
+.env
+*.log
+next-env.d.ts
+e2e/.auth/

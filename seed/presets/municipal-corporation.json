@@ -1,0 +1,325 @@
+{
+  "body_type": "MUNICIPAL_CORPORATION",
+  "version": 1,
+  "label_en": "Municipal corporation",
+  "label_mr": "महानगरपालिका",
+  "note": "Starter setup only. Every designation, stage and format here is a placeholder that the tenant confirms during onboarding (docs/03 §6). Presets never carry rule values (ADR-005).",
+  "defaults": {
+    "payment_route": "OWN_FUND_BANK",
+    "bill_template": "CONSOLIDATED_PENSION_BILL",
+    "payment_file_format": "CSV_GENERIC",
+    "office_type": "WARD",
+    "departments": [
+      {
+        "code": "GAD",
+        "name_en": "General Administration"
+      },
+      {
+        "code": "ACC",
+        "name_en": "Accounts & Finance"
+      },
+      {
+        "code": "AUDIT",
+        "name_en": "Municipal Audit"
+      },
+      {
+        "code": "HEALTH",
+        "name_en": "Health"
+      },
+      {
+        "code": "ENGG",
+        "name_en": "Engineering"
+      },
+      {
+        "code": "EDU",
+        "name_en": "Education"
+      }
+    ],
+    "designations": [
+      {
+        "code": "EST_CLERK",
+        "name_en": "Establishment Clerk",
+        "group": "C"
+      },
+      {
+        "code": "HOD",
+        "name_en": "Head of Department",
+        "group": "A",
+        "is_approver": true
+      },
+      {
+        "code": "ADDL_COMMISSIONER",
+        "name_en": "Additional Municipal Commissioner",
+        "group": "A",
+        "is_approver": true
+      },
+      {
+        "code": "CHIEF_AUDITOR",
+        "name_en": "Chief Auditor",
+        "group": "A",
+        "is_approver": true
+      },
+      {
+        "code": "CAFO",
+        "name_en": "Chief Accounts & Finance Officer",
+        "group": "A",
+        "is_approver": true
+      },
+      {
+        "code": "PENSION_CELL",
+        "name_en": "Pension Disbursing Cell Officer",
+        "group": "B"
+      },
+      {
+        "code": "COMMISSIONER",
+        "name_en": "Municipal Commissioner",
+        "group": "A",
+        "is_approver": true
+      }
+    ],
+    "number_series": {
+      "CASE": "{CODE}/PEN/{FY}/{SEQ:5}",
+      "PPO": "{CODE}/PPO/{YYYY}/{SEQ:4}",
+      "GPO": "{CODE}/GPO/{YYYY}/{SEQ:4}",
+      "CPO": "{CODE}/CPO/{YYYY}/{SEQ:4}",
+      "BILL": "{CODE}/PB/{FY}/{MM}/{BILLTYPE}{SEQ:2}",
+      "REQUEST": "{CODE}/REQ/{YYYY}/{SEQ:4}"
+    },
+    "workflows": [
+      {
+        "processType": "PENSION_CASE_NEW",
+        "version": 1,
+        "claimMode": "SHARED",
+        "resubmitTo": "RETURNING_STAGE",
+        "stages": [
+          {
+            "key": "INITIATE",
+            "name": {
+              "en": "Case initiation",
+              "mr": "[MR translation]"
+            },
+            "assignee": {
+              "type": "DESIGNATION",
+              "designations": [
+                "EST_CLERK"
+              ],
+              "scope": "SAME_DEPARTMENT_AS_CASE"
+            },
+            "actions": [
+              "SUBMIT"
+            ],
+            "isInitiator": true
+          },
+          {
+            "key": "DEPT_VERIFY",
+            "name": {
+              "en": "Department verification",
+              "mr": "[MR translation]"
+            },
+            "assignee": {
+              "type": "DESIGNATION",
+              "designations": [
+                "HOD"
+              ],
+              "scope": "SAME_DEPARTMENT_AS_CASE"
+            },
+            "actions": [
+              "APPROVE",
+              "RETURN",
+              "HOLD"
+            ],
+            "returnTargets": [
+              "INITIATE"
+            ],
+            "requiredDocuments": [
+              "SERVICE_BOOK"
+            ],
+            "slaDays": 7
+          },
+          {
+            "key": "SANCTION",
+            "name": {
+              "en": "Sanction",
+              "mr": "[MR translation]"
+            },
+            "assignee": {
+              "type": "DESIGNATION",
+              "designations": [
+                "ADDL_COMMISSIONER"
+              ],
+              "scope": "ALL"
+            },
+            "actions": [
+              "APPROVE",
+              "RETURN",
+              "REJECT"
+            ],
+            "returnTargets": [
+              "INITIATE",
+              "DEPT_VERIFY"
+            ],
+            "slaDays": 7
+          },
+          {
+            "key": "AUDIT",
+            "name": {
+              "en": "Pre-audit",
+              "mr": "[MR translation]"
+            },
+            "assignee": {
+              "type": "DESIGNATION",
+              "designations": [
+                "CHIEF_AUDITOR"
+              ],
+              "scope": "ALL"
+            },
+            "actions": [
+              "APPROVE",
+              "RETURN"
+            ],
+            "returnTargets": [
+              "INITIATE"
+            ],
+            "slaDays": 7
+          },
+          {
+            "key": "AUTHORIZE",
+            "name": {
+              "en": "Final authorization",
+              "mr": "[MR translation]"
+            },
+            "assignee": {
+              "type": "DESIGNATION",
+              "designations": [
+                "CAFO"
+              ],
+              "scope": "ALL"
+            },
+            "actions": [
+              "APPROVE",
+              "RETURN"
+            ],
+            "returnTargets": [
+              "INITIATE",
+              "AUDIT"
+            ],
+            "slaDays": 5,
+            "onApprove": [
+              "SNAPSHOT_CALC",
+              "ISSUE_PPO",
+              "ISSUE_GPO",
+              "ISSUE_CPO",
+              "CREATE_PENSIONER",
+              "ADD_TO_ROLL"
+            ]
+          }
+        ]
+      },
+      {
+        "processType": "MONTHLY_BILL",
+        "version": 1,
+        "stages": [
+          {
+            "key": "PREPARE",
+            "name": {
+              "en": "Prepare roll",
+              "mr": "[MR translation]"
+            },
+            "assignee": {
+              "type": "DESIGNATION",
+              "designations": [
+                "PENSION_CELL"
+              ],
+              "scope": "ALL"
+            },
+            "actions": [
+              "APPROVE"
+            ],
+            "onApprove": [
+              "FREEZE_ROLL"
+            ]
+          },
+          {
+            "key": "APPROVE_BILL",
+            "name": {
+              "en": "Approve bill",
+              "mr": "[MR translation]"
+            },
+            "assignee": {
+              "type": "DESIGNATION",
+              "designations": [
+                "CAFO"
+              ],
+              "scope": "ALL"
+            },
+            "actions": [
+              "APPROVE",
+              "RETURN"
+            ],
+            "returnTargets": [
+              "PREPARE"
+            ],
+            "onApprove": [
+              "GENERATE_BILL",
+              "GENERATE_PAYMENT_FILE"
+            ]
+          },
+          {
+            "key": "BANK",
+            "name": {
+              "en": "Bank payment",
+              "mr": "[MR translation]"
+            },
+            "assignee": {
+              "type": "SYSTEM"
+            },
+            "actions": [
+              "STATUS_UPDATE"
+            ]
+          },
+          {
+            "key": "RECONCILE",
+            "name": {
+              "en": "Reconcile and close",
+              "mr": "[MR translation]"
+            },
+            "assignee": {
+              "type": "DESIGNATION",
+              "designations": [
+                "PENSION_CELL"
+              ],
+              "scope": "ALL"
+            },
+            "actions": [
+              "APPROVE"
+            ],
+            "onApprove": [
+              "CLOSE_MONTH"
+            ]
+          }
+        ]
+      }
+    ],
+    "cycle_settings": {
+      "open_day": 1,
+      "cutoff_day": 15,
+      "lump_sum_routing": "MONTHLY_BILL",
+      "treasury_mode": "MANUAL",
+      "bank_file_format": "CSV_GENERIC",
+      "lc_due_month": 11,
+      "lc_grace_months": null,
+      "auto_detach": false
+    },
+    "integrations": {
+      "LC_PROVIDER": {
+        "mode": "MOCK"
+      },
+      "TREASURY": {
+        "mode": "MANUAL"
+      },
+      "SMS": {
+        "mode": "MOCK"
+      }
+    }
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "body_type": "ZILLA_PARISHAD",
+  "version": 1,
+  "label_en": "Zilla parishad",
+  "label_mr": "जिल्हा परिषद",
+  "note": "Starter setup only. Every designation, stage and format here is a placeholder that the tenant confirms during onboarding (docs/03 §6). Presets never carry rule values (ADR-005). ZP pensions are paid through the district treasury; the bill is MTR-44A (docs/reference/zp-system-observations.md).",
+  "defaults": {
+    "payment_route": "TREASURY",
+    "bill_template": "MTR_44A",
+    "payment_file_format": "TREASURY_SCHEDULE",
+    "office_type": "PANCHAYAT_SAMITI",
+    "departments": [
+      {
+        "code": "GAD",
+        "name_en": "General Administration"
+      },
+      {
+        "code": "FIN",
+        "name_en": "Finance"
+      },
+      {
+        "code": "EDU_PRI",
+        "name_en": "Education (Primary)"
+      },
+      {
+        "code": "HEALTH",
+        "name_en": "Health"
+      },
+      {
+        "code": "PWD",
+        "name_en": "Works"
+      },
+      {
+        "code": "RWS",
+        "name_en": "Rural Water Supply"
+      }
+    ],
+    "designations": [
+      {
+        "code": "EST_CLERK",
+        "name_en": "Establishment Clerk",
+        "group": "C"
+      },
+      {
+        "code": "HOD",
+        "name_en": "Head of Department",
+        "group": "A",
+        "is_approver": true
+      },
+      {
+        "code": "DY_CEO_GAD",
+        "name_en": "Deputy CEO (General Administration)",
+        "group": "A",
+        "is_approver": true
+      },
+      {
+        "code": "CAFO",
+        "name_en": "Chief Accounts & Finance Officer",
+        "group": "A",
+        "is_approver": true
+      },
+      {
+        "code": "CEO",
+        "name_en": "Chief Executive Officer",
+        "group": "A",
+        "is_approver": true
+      },
+      {
+        "code": "PENSION_CELL",
+        "name_en": "Pension Section",
+        "group": "C"
+      }
+    ],
+    "number_series": {
+      "CASE": "{CODE}/PEN/{FY}/{SEQ:5}",
+      "PPO": "{CODE}/PPO/{YYYY}/{SEQ:4}",
+      "GPO": "{CODE}/GPO/{YYYY}/{SEQ:4}",
+      "CPO": "{CODE}/CPO/{YYYY}/{SEQ:4}",
+      "BILL": "{CODE}/PB/{FY}/{MM}/{BILLTYPE}{SEQ:2}",
+      "REQUEST": "{CODE}/REQ/{YYYY}/{SEQ:4}"
+    },
+    "workflows": [
+      {
+        "processType": "PENSION_CASE_NEW",
+        "version": 1,
+        "claimMode": "SHARED",
+        "resubmitTo": "RETURNING_STAGE",
+        "stages": [
+          {
+            "key": "INITIATE",
+            "name": {
+              "en": "Case initiation",
+              "mr": "[MR translation]"
+            },
+            "assignee": {
+              "type": "DESIGNATION",
+              "designations": [
+                "EST_CLERK"
+              ],
+              "scope": "SAME_DEPARTMENT_AS_CASE"
+            },
+            "actions": [
+              "SUBMIT"
+            ],
+            "isInitiator": true
+          },
+          {
+            "key": "DEPT_VERIFY",
+            "name": {
+              "en": "Department verification",
+              "mr": "[MR translation]"
+            },
+            "assignee": {
+              "type": "DESIGNATION",
+              "designations": [
+                "HOD"
+              ],
+              "scope": "SAME_DEPARTMENT_AS_CASE"
+            },
+            "actions": [
+              "APPROVE",
+              "RETURN"
+            ],
+            "returnTargets": [
+              "INITIATE"
+            ],
+            "requiredDocuments": [
+              "SERVICE_BOOK"
+            ],
+            "slaDays": 7
+          },
+          {
+            "key": "GAD_CHECK",
+            "name": {
+              "en": "General administration check",
+              "mr": "[MR translation]"
+            },
+            "assignee": {
+              "type": "DESIGNATION",
+              "designations": [
+                "DY_CEO_GAD"
+              ],
+              "scope": "ALL"
+            },
+            "actions": [
+              "APPROVE",
+              "RETURN"
+            ],
+            "returnTargets": [
+              "INITIATE"
+            ],
+            "slaDays": 7
+          },
+          {
+            "key": "AUTHORIZE",
+            "name": {
+              "en": "Final authorization",
+              "mr": "[MR translation]"
+            },
+            "assignee": {
+              "type": "DESIGNATION",
+              "designations": [
+                "CAFO"
+              ],
+              "scope": "ALL"
+            },
+            "actions": [
+              "APPROVE",
+              "RETURN"
+            ],
+            "returnTargets": [
+              "INITIATE",
+              "GAD_CHECK"
+            ],
+            "slaDays": 5,
+            "onApprove": [
+              "SNAPSHOT_CALC",
+              "ISSUE_PPO",
+              "ISSUE_GPO",
+              "ISSUE_CPO",
+              "CREATE_PENSIONER",
+              "ADD_TO_ROLL"
+            ]
+          }
+        ]
+      },
+      {
+        "processType": "MONTHLY_BILL",
+        "version": 1,
+        "stages": [
+          {
+            "key": "PREPARE",
+            "name": {
+              "en": "Prepare roll",
+              "mr": "[MR translation]"
+            },
+            "assignee": {
+              "type": "DESIGNATION",
+              "designations": [
+                "PENSION_CELL"
+              ],
+              "scope": "ALL"
+            },
+            "actions": [
+              "APPROVE"
+            ],
+            "onApprove": [
+              "FREEZE_ROLL"
+            ]
+          },
+          {
+            "key": "APPROVE_BILL",
+            "name": {
+              "en": "Approve bill",
+              "mr": "[MR translation]"
+            },
+            "assignee": {
+              "type": "DESIGNATION",
+              "designations": [
+                "CAFO"
+              ],
+              "scope": "ALL"
+            },
+            "actions": [
+              "APPROVE",
+              "RETURN"
+            ],
+            "returnTargets": [
+              "PREPARE"
+            ],
+            "onApprove": [
+              "GENERATE_BILL",
+              "GENERATE_PAYMENT_FILE",
+              "SUBMIT_TREASURY"
+            ]
+          },
+          {
+            "key": "TREASURY",
+            "name": {
+              "en": "Treasury processing",
+              "mr": "[MR translation]"
+            },
+            "assignee": {
+              "type": "SYSTEM"
+            },
+            "actions": [
+              "STATUS_UPDATE"
+            ]
+          },
+          {
+            "key": "RECONCILE",
+            "name": {
+              "en": "Reconcile and close",
+              "mr": "[MR translation]"
+            },
+            "assignee": {
+              "type": "DESIGNATION",
+              "designations": [
+                "PENSION_CELL"
+              ],
+              "scope": "ALL"
+            },
+            "actions": [
+              "APPROVE"
+            ],
+            "onApprove": [
+              "CLOSE_MONTH"
+            ]
+          }
+        ]
+      }
+    ],
+    "cycle_settings": {
+      "open_day": 1,
+      "cutoff_day": 15,
+      "lump_sum_routing": "MONTHLY_BILL",
+      "treasury_mode": "MANUAL",
+      "bank_file_format": "NONE",
+      "lc_due_month": 11,
+      "lc_grace_months": null,
+      "auto_detach": false
+    },
+    "integrations": {
+      "LC_PROVIDER": {
+        "mode": "MOCK"
+      },
+      "TREASURY": {
+        "mode": "MANUAL"
+      },
+      "SMS": {
+        "mode": "MOCK"
+      }
+    }
+  }
+}

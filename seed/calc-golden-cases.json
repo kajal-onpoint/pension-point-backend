@@ -1,0 +1,660 @@
+{
+  "note": "Contract for packages/rules-engine. Each case carries its own parameter fixture so tests do not depend on live configuration. Never edit an expected value to make a test pass. Roll rows RL-01..05 reproduce real ZP bill arithmetic with names removed.",
+  "case_calculations": [
+    {
+      "id": "GC-01",
+      "title": "Superannuation, full pension (briefing example)",
+      "maps_to": "TC-01",
+      "fixture": {
+        "pension_rate": 0.5,
+        "full_pension_service_years": 20,
+        "minimum_qualifying_service_years": 10,
+        "minimum_pension": 7500,
+        "gratuity_rate_per_half_year": 0.25,
+        "gratuity_max_half_years": 66,
+        "gratuity_multiplier_cap": 16.5,
+        "gratuity_ceiling": 2000000,
+        "commutation_max_pct": 0.4,
+        "commutation_months_multiplier": 12,
+        "rounding_rule": "HALF_UP_RUPEE_PER_COMPONENT",
+        "pensionable_pay_basis": "AVG_10"
+      },
+      "input": {
+        "category": "SUPERANNUATION",
+        "qualifying_service_years": 24,
+        "pensionable_pay": 50000
+      },
+      "expected": {
+        "qs_used_years": 20,
+        "basic_pension": 25000
+      }
+    },
+    {
+      "id": "GC-02",
+      "title": "Retirement gratuity below caps (briefing example)",
+      "fixture": {
+        "pension_rate": 0.5,
+        "full_pension_service_years": 20,
+        "minimum_qualifying_service_years": 10,
+        "minimum_pension": 7500,
+        "gratuity_rate_per_half_year": 0.25,
+        "gratuity_max_half_years": 66,
+        "gratuity_multiplier_cap": 16.5,
+        "gratuity_ceiling": 2000000,
+        "commutation_max_pct": 0.4,
+        "commutation_months_multiplier": 12,
+        "rounding_rule": "HALF_UP_RUPEE_PER_COMPONENT",
+        "pensionable_pay_basis": "AVG_10"
+      },
+      "input": {
+        "pensionable_pay": 50000,
+        "half_year_units": 48
+      },
+      "expected": {
+        "gratuity": 600000,
+        "multiplier_cap_amount": 825000
+      }
+    },
+    {
+      "id": "GC-03",
+      "title": "Commutation 40% (factor 9.073 is a TEST FIXTURE only)",
+      "fixture": {
+        "pension_rate": 0.5,
+        "full_pension_service_years": 20,
+        "minimum_qualifying_service_years": 10,
+        "minimum_pension": 7500,
+        "gratuity_rate_per_half_year": 0.25,
+        "gratuity_max_half_years": 66,
+        "gratuity_multiplier_cap": 16.5,
+        "gratuity_ceiling": 2000000,
+        "commutation_max_pct": 0.4,
+        "commutation_months_multiplier": 12,
+        "rounding_rule": "HALF_UP_RUPEE_PER_COMPONENT",
+        "pensionable_pay_basis": "AVG_10",
+        "commutation_factor_table": {
+          "59": 9.073
+        }
+      },
+      "input": {
+        "basic_pension": 25000,
+        "requested_pct": 0.4,
+        "age_next_birthday": 59
+      },
+      "expected": {
+        "commuted_portion": 10000,
+        "lump_sum": 1088760,
+        "residual_pension": 15000
+      }
+    },
+    {
+      "id": "GC-04",
+      "title": "Family pension, death in service",
+      "maps_to": "TC-09",
+      "fixture": {
+        "pension_rate": 0.5,
+        "full_pension_service_years": 20,
+        "minimum_qualifying_service_years": 10,
+        "minimum_pension": 7500,
+        "gratuity_rate_per_half_year": 0.25,
+        "gratuity_max_half_years": 66,
+        "gratuity_multiplier_cap": 16.5,
+        "gratuity_ceiling": 2000000,
+        "commutation_max_pct": 0.4,
+        "commutation_months_multiplier": 12,
+        "rounding_rule": "HALF_UP_RUPEE_PER_COMPONENT",
+        "pensionable_pay_basis": "AVG_10",
+        "fp_enhanced_rate": 0.5,
+        "fp_ordinary_rate": 0.3,
+        "fp_enhanced_years": 7,
+        "fp_enhanced_until_age": 65,
+        "fp_enhanced_cap_to_service_pension": false
+      },
+      "input": {
+        "last_pay": 50000,
+        "date_of_death": "2026-06-15",
+        "employee_dob": "1970-03-10"
+      },
+      "expected": {
+        "enhanced_fp": 25000,
+        "ordinary_fp": 15000,
+        "enhanced_until": "2033-06-15",
+        "enhanced_until_reason": "7_YEARS_BEFORE_AGE_65"
+      }
+    },
+    {
+      "id": "GC-05",
+      "title": "QS below minimum: no monthly pension; service gratuity rule not configured, so block",
+      "maps_to": "TC-02",
+      "fixture": {
+        "pension_rate": 0.5,
+        "full_pension_service_years": 20,
+        "minimum_qualifying_service_years": 10,
+        "minimum_pension": 7500,
+        "gratuity_rate_per_half_year": 0.25,
+        "gratuity_max_half_years": 66,
+        "gratuity_multiplier_cap": 16.5,
+        "gratuity_ceiling": 2000000,
+        "commutation_max_pct": 0.4,
+        "commutation_months_multiplier": 12,
+        "rounding_rule": "HALF_UP_RUPEE_PER_COMPONENT",
+        "pensionable_pay_basis": "AVG_10",
+        "service_gratuity_rule": null
+      },
+      "input": {
+        "category": "SUPERANNUATION",
+        "qualifying_service_years": 8,
+        "pensionable_pay": 30000
+      },
+      "expected": {
+        "basic_pension": 0,
+        "flags": [
+          "GRATUITY_ONLY"
+        ],
+        "blocked": "RULE_NOT_CONFIGURED:service_gratuity_rule"
+      }
+    },
+    {
+      "id": "GC-06",
+      "title": "QS above cap",
+      "maps_to": "TC-03",
+      "fixture": {
+        "pension_rate": 0.5,
+        "full_pension_service_years": 20,
+        "minimum_qualifying_service_years": 10,
+        "minimum_pension": 7500,
+        "gratuity_rate_per_half_year": 0.25,
+        "gratuity_max_half_years": 66,
+        "gratuity_multiplier_cap": 16.5,
+        "gratuity_ceiling": 2000000,
+        "commutation_max_pct": 0.4,
+        "commutation_months_multiplier": 12,
+        "rounding_rule": "HALF_UP_RUPEE_PER_COMPONENT",
+        "pensionable_pay_basis": "AVG_10"
+      },
+      "input": {
+        "category": "SUPERANNUATION",
+        "qualifying_service_years": 33,
+        "pensionable_pay": 40000
+      },
+      "expected": {
+        "qs_used_years": 20,
+        "basic_pension": 20000
+      }
+    },
+    {
+      "id": "GC-07",
+      "title": "Proportionate pension",
+      "fixture": {
+        "pension_rate": 0.5,
+        "full_pension_service_years": 20,
+        "minimum_qualifying_service_years": 10,
+        "minimum_pension": 7500,
+        "gratuity_rate_per_half_year": 0.25,
+        "gratuity_max_half_years": 66,
+        "gratuity_multiplier_cap": 16.5,
+        "gratuity_ceiling": 2000000,
+        "commutation_max_pct": 0.4,
+        "commutation_months_multiplier": 12,
+        "rounding_rule": "HALF_UP_RUPEE_PER_COMPONENT",
+        "pensionable_pay_basis": "AVG_10"
+      },
+      "input": {
+        "category": "SUPERANNUATION",
+        "qualifying_service_years": 15,
+        "pensionable_pay": 40000
+      },
+      "expected": {
+        "qs_used_years": 15,
+        "basic_pension": 15000
+      }
+    },
+    {
+      "id": "GC-08",
+      "title": "Gratuity: units capped at 66, then monetary ceiling applies",
+      "maps_to": "TC-05",
+      "fixture": {
+        "pension_rate": 0.5,
+        "full_pension_service_years": 20,
+        "minimum_qualifying_service_years": 10,
+        "minimum_pension": 7500,
+        "gratuity_rate_per_half_year": 0.25,
+        "gratuity_max_half_years": 66,
+        "gratuity_multiplier_cap": 16.5,
+        "gratuity_ceiling": 800000,
+        "commutation_max_pct": 0.4,
+        "commutation_months_multiplier": 12,
+        "rounding_rule": "HALF_UP_RUPEE_PER_COMPONENT",
+        "pensionable_pay_basis": "AVG_10"
+      },
+      "input": {
+        "pensionable_pay": 60000,
+        "half_year_units": 70
+      },
+      "expected": {
+        "units_used": 66,
+        "formula_amount": 990000,
+        "gratuity": 800000,
+        "capped_by": "CEILING"
+      }
+    },
+    {
+      "id": "GC-09",
+      "title": "Commutation request above max is capped and flagged",
+      "maps_to": "TC-06",
+      "fixture": {
+        "pension_rate": 0.5,
+        "full_pension_service_years": 20,
+        "minimum_qualifying_service_years": 10,
+        "minimum_pension": 7500,
+        "gratuity_rate_per_half_year": 0.25,
+        "gratuity_max_half_years": 66,
+        "gratuity_multiplier_cap": 16.5,
+        "gratuity_ceiling": 2000000,
+        "commutation_max_pct": 0.4,
+        "commutation_months_multiplier": 12,
+        "rounding_rule": "HALF_UP_RUPEE_PER_COMPONENT",
+        "pensionable_pay_basis": "AVG_10",
+        "commutation_factor_table": {
+          "61": 8.7
+        }
+      },
+      "input": {
+        "basic_pension": 20000,
+        "requested_pct": 0.5,
+        "age_next_birthday": 61
+      },
+      "expected": {
+        "applied_pct": 0.4,
+        "commuted_portion": 8000,
+        "lump_sum": 835200,
+        "flags": [
+          "COMMUTATION_PCT_CAPPED"
+        ]
+      }
+    },
+    {
+      "id": "GC-10",
+      "title": "Missing commutation factor blocks",
+      "maps_to": "TC-07",
+      "fixture": {
+        "pension_rate": 0.5,
+        "full_pension_service_years": 20,
+        "minimum_qualifying_service_years": 10,
+        "minimum_pension": 7500,
+        "gratuity_rate_per_half_year": 0.25,
+        "gratuity_max_half_years": 66,
+        "gratuity_multiplier_cap": 16.5,
+        "gratuity_ceiling": 2000000,
+        "commutation_max_pct": 0.4,
+        "commutation_months_multiplier": 12,
+        "rounding_rule": "HALF_UP_RUPEE_PER_COMPONENT",
+        "pensionable_pay_basis": "AVG_10",
+        "commutation_factor_table": {}
+      },
+      "input": {
+        "basic_pension": 20000,
+        "requested_pct": 0.4,
+        "age_next_birthday": 59
+      },
+      "expected": {
+        "blocked": "COMMUTATION_FACTOR_MISSING:59"
+      }
+    },
+    {
+      "id": "GC-11",
+      "title": "Minimum pension floor",
+      "fixture": {
+        "pension_rate": 0.5,
+        "full_pension_service_years": 20,
+        "minimum_qualifying_service_years": 10,
+        "minimum_pension": 7500,
+        "gratuity_rate_per_half_year": 0.25,
+        "gratuity_max_half_years": 66,
+        "gratuity_multiplier_cap": 16.5,
+        "gratuity_ceiling": 2000000,
+        "commutation_max_pct": 0.4,
+        "commutation_months_multiplier": 12,
+        "rounding_rule": "HALF_UP_RUPEE_PER_COMPONENT",
+        "pensionable_pay_basis": "AVG_10"
+      },
+      "input": {
+        "category": "SUPERANNUATION",
+        "qualifying_service_years": 20,
+        "pensionable_pay": 12000
+      },
+      "expected": {
+        "formula_pension": 6000,
+        "basic_pension": 7500,
+        "flags": [
+          "MINIMUM_PENSION_APPLIED"
+        ]
+      }
+    },
+    {
+      "id": "GC-12",
+      "title": "10-month average pay (figures from ZP screenshot)",
+      "fixture": {
+        "pension_rate": 0.5,
+        "full_pension_service_years": 20,
+        "minimum_qualifying_service_years": 10,
+        "minimum_pension": 7500,
+        "gratuity_rate_per_half_year": 0.25,
+        "gratuity_max_half_years": 66,
+        "gratuity_multiplier_cap": 16.5,
+        "gratuity_ceiling": 2000000,
+        "commutation_max_pct": 0.4,
+        "commutation_months_multiplier": 12,
+        "rounding_rule": "HALF_UP_RUPEE_PER_COMPONENT",
+        "pensionable_pay_basis": "AVG_10"
+      },
+      "input": {
+        "monthly_pay": [
+          27000,
+          26000,
+          26500,
+          25000,
+          25000,
+          25000,
+          25000,
+          25000,
+          25000,
+          25000
+        ]
+      },
+      "expected": {
+        "total": 254500,
+        "average_pay": 25450
+      }
+    },
+    {
+      "id": "GC-13",
+      "title": "Rule revision boundary: event date on effective_from selects exactly one revision; overlap is an error",
+      "maps_to": "TC-08",
+      "fixture": {
+        "revisions": [
+          {
+            "id": "R1",
+            "rule_key": "minimum_pension",
+            "value": 7000,
+            "effective_from": "2019-01-01",
+            "effective_to": "2025-12-31"
+          },
+          {
+            "id": "R2",
+            "rule_key": "minimum_pension",
+            "value": 7500,
+            "effective_from": "2026-01-01",
+            "effective_to": null
+          }
+        ]
+      },
+      "input": {
+        "event_date": "2026-01-01"
+      },
+      "expected": {
+        "selected_revision": "R2"
+      }
+    },
+    {
+      "id": "GC-14",
+      "title": "Family pension, death in service from 1 Jan 2016: enhanced rate for 10 years, no age limit (GR PEN-2019/C.R.58/SER-4 para 7.1)",
+      "fixture": {
+        "pension_rate": 0.5,
+        "full_pension_service_years": 20,
+        "minimum_qualifying_service_years": 10,
+        "minimum_pension": 7500,
+        "gratuity_rate_per_half_year": 0.25,
+        "gratuity_max_half_years": 66,
+        "gratuity_multiplier_cap": 16.5,
+        "gratuity_ceiling": 2000000,
+        "commutation_max_pct": 0.4,
+        "commutation_months_multiplier": 12,
+        "rounding_rule": "HALF_UP_RUPEE_PER_COMPONENT",
+        "pensionable_pay_basis": "AVG_10",
+        "fp_enhanced_rate": 0.5,
+        "fp_ordinary_rate": 0.3,
+        "fp_enhanced_years": 7,
+        "fp_enhanced_until_age": 65,
+        "fp_enhanced_cap_to_service_pension": false,
+        "fp_enhanced_years_death_in_service": 10
+      },
+      "input": {
+        "last_pay": 50000,
+        "date_of_death": "2026-06-15",
+        "employee_dob": "1970-03-10",
+        "death_type": "IN_SERVICE"
+      },
+      "expected": {
+        "enhanced_fp": 25000,
+        "ordinary_fp": 15000,
+        "enhanced_until": "2036-06-15",
+        "enhanced_until_reason": "10_YEARS_DEATH_IN_SERVICE"
+      }
+    },
+    {
+      "id": "GC-15",
+      "title": "Family pension, death after retirement: age 65 comes before 7 years; enhanced FP capped to the pension drawn",
+      "fixture": {
+        "pension_rate": 0.5,
+        "full_pension_service_years": 20,
+        "minimum_qualifying_service_years": 10,
+        "minimum_pension": 7500,
+        "gratuity_rate_per_half_year": 0.25,
+        "gratuity_max_half_years": 66,
+        "gratuity_multiplier_cap": 16.5,
+        "gratuity_ceiling": 2000000,
+        "commutation_max_pct": 0.4,
+        "commutation_months_multiplier": 12,
+        "rounding_rule": "HALF_UP_RUPEE_PER_COMPONENT",
+        "pensionable_pay_basis": "AVG_10",
+        "fp_enhanced_rate": 0.5,
+        "fp_ordinary_rate": 0.3,
+        "fp_enhanced_years": 7,
+        "fp_enhanced_until_age": 65,
+        "fp_enhanced_cap_to_service_pension": true
+      },
+      "input": {
+        "last_pay": 50000,
+        "date_of_death": "2026-06-15",
+        "employee_dob": "1962-03-10",
+        "death_type": "AFTER_RETIREMENT",
+        "service_pension_admissible": 20000
+      },
+      "expected": {
+        "enhanced_fp": 20000,
+        "ordinary_fp": 15000,
+        "enhanced_until": "2027-03-10",
+        "enhanced_until_reason": "AGE_65_BEFORE_7_YEARS"
+      }
+    }
+  ],
+  "roll_line_fixture": {
+    "dr_rate": 0.6,
+    "additional_slabs": [
+      {
+        "from_age": 80,
+        "to_age": 85,
+        "pct": 0.2
+      },
+      {
+        "from_age": 85,
+        "to_age": 90,
+        "pct": 0.3
+      }
+    ],
+    "rounding_rule": "HALF_UP_RUPEE_PER_COMPONENT",
+    "dr_base": "FULL_BASIC_PLUS_ADDITIONAL"
+  },
+  "roll_lines": [
+    {
+      "id": "RL-01",
+      "source": "ZP bill row ZP-A (anonymised)",
+      "input": {
+        "full_basic": 8109,
+        "cvp": [
+          0
+        ],
+        "age": 81
+      },
+      "expected": {
+        "additional": 1622,
+        "dr": 5839,
+        "net": 15570
+      }
+    },
+    {
+      "id": "RL-02",
+      "source": "ZP-B (minimum pension + 80+)",
+      "input": {
+        "full_basic": 7500,
+        "cvp": [
+          0
+        ],
+        "age": 82
+      },
+      "expected": {
+        "additional": 1500,
+        "dr": 5400,
+        "net": 14400
+      }
+    },
+    {
+      "id": "RL-03",
+      "source": "ZP-C (DR on uncommuted basic)",
+      "input": {
+        "full_basic": 31050,
+        "cvp": [
+          12420
+        ],
+        "age": 62
+      },
+      "expected": {
+        "additional": 0,
+        "dr": 18630,
+        "pension_payable": 37260,
+        "net": 37260
+      }
+    },
+    {
+      "id": "RL-04",
+      "source": "ZP-D",
+      "input": {
+        "full_basic": 12203,
+        "cvp": [
+          1035
+        ],
+        "age": 70
+      },
+      "expected": {
+        "dr": 7322,
+        "net": 18490
+      }
+    },
+    {
+      "id": "RL-05",
+      "source": "ZP-E (new pensioner: arrears + lump sums in first bill)",
+      "input": {
+        "full_basic": 19500,
+        "cvp": [
+          0
+        ],
+        "age": 59,
+        "pension_arrear": 62400,
+        "commutation_paid": 766958,
+        "gratuity_paid": 614250
+      },
+      "expected": {
+        "dr": 11700,
+        "gross": 1474808,
+        "net": 1474808
+      },
+      "note": "Observed ZP behaviour: commutation lump sum paid with no CVP deduction in the same month. Expected values stay as observed; the reduction-start rule is open (Q-25)."
+    },
+    {
+      "id": "RL-06",
+      "source": "Synthetic (85+ slab is CANDIDATE)",
+      "input": {
+        "full_basic": 10000,
+        "cvp": [
+          0
+        ],
+        "age": 86
+      },
+      "expected": {
+        "additional": 3000,
+        "dr": 7800,
+        "net": 20800
+      }
+    },
+    {
+      "id": "RL-07",
+      "source": "Synthetic: recovery + TDS",
+      "input": {
+        "full_basic": 20000,
+        "cvp": [
+          8000
+        ],
+        "age": 65,
+        "recoveries": [
+          2000
+        ],
+        "income_tax": 1200
+      },
+      "expected": {
+        "dr": 12000,
+        "pension_payable": 24000,
+        "deductions": 3200,
+        "net": 20800
+      }
+    },
+    {
+      "id": "RL-08",
+      "source": "Synthetic: DR retro arrears 58% to 60%, GR applied 2 months late",
+      "fixture_override": {
+        "dr_history": [
+          {
+            "rate": 0.58,
+            "from": "2025-07-01"
+          },
+          {
+            "rate": 0.6,
+            "from": "2026-01-01"
+          }
+        ],
+        "gr_applied_in_month": "2026-03"
+      },
+      "input": {
+        "full_basic": 20000,
+        "cvp": [
+          0
+        ],
+        "age": 65,
+        "paid_months_at_old_rate": [
+          "2026-01",
+          "2026-02"
+        ]
+      },
+      "expected": {
+        "da_arrear": 800,
+        "dr": 12000
+      }
+    },
+    {
+      "id": "RL-09",
+      "source": "Synthetic: 80th birthday mid-month; slab applies for the whole birthday month (additional_pension_effective_rule = FROM_FIRST_OF_MONTH_OF_BIRTHDAY)",
+      "input": {
+        "full_basic": 10000,
+        "cvp": [
+          0
+        ],
+        "dob": "1946-12-20",
+        "month": "2026-12"
+      },
+      "expected": {
+        "additional": 2000,
+        "dr": 7200,
+        "net": 19200
+      }
+    }
+  ]
+}

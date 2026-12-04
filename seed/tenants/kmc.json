@@ -1,0 +1,445 @@
+{
+  "tenant": {
+    "code": "KMC",
+    "name_en": "Kolhapur Municipal Corporation",
+    "name_mr": "कोल्हापूर महानगरपालिका",
+    "product_name": "KMC – Pension Point",
+    "product_name_mr": "कोल्हापूर मनपा – पेन्शन पॉइंट",
+    "type": "MUNICIPAL_CORPORATION",
+    "district": "Kolhapur",
+    "subdomain": "kmc",
+    "default_lang": "en",
+    "fy_start_month": 4,
+    "baseline": "maharashtra-mcs-1982",
+    "branding": {
+      "primary": "#5B1A1A",
+      "secondary": "#A23B2A",
+      "accent": "#E3A21A",
+      "accent2": "#2E6B4F",
+      "background": "#F7F3EC",
+      "logo": "assets/kmc-logo.svg",
+      "logo_note": "Placeholder until KMC provides its official logo"
+    }
+  },
+  "gr_adoptions": {
+    "mode": "ALL_AT_STATEWIDE_DATE",
+    "resolution_ref": "[KMC General Body resolution no. to confirm] (sample)"
+  },
+  "profile": {
+    "address_en": "[Official KMC address to be confirmed]",
+    "ddo_code": "[TBC]",
+    "treasury": "[TBC]"
+  },
+  "departments": [
+    {
+      "code": "GAD",
+      "name_en": "General Administration"
+    },
+    {
+      "code": "ACC",
+      "name_en": "Accounts"
+    },
+    {
+      "code": "HEALTH",
+      "name_en": "Health"
+    },
+    {
+      "code": "WATER",
+      "name_en": "Water Works"
+    },
+    {
+      "code": "PWD",
+      "name_en": "Public Works"
+    },
+    {
+      "code": "EDU",
+      "name_en": "Primary Education Board"
+    },
+    {
+      "code": "AUDIT",
+      "name_en": "Chief Auditor's Office"
+    }
+  ],
+  "offices": {
+    "type": "DIVISIONAL_OFFICE",
+    "note": "Sample names; confirm with KMC",
+    "items": [
+      "Gandhi Maidan",
+      "Shivaji Market",
+      "Rajarampuri",
+      "Tarabai Park"
+    ]
+  },
+  "designations": [
+    {
+      "code": "PENSION_CLERK",
+      "name_en": "Pension Clerk",
+      "group": "C"
+    },
+    {
+      "code": "DEPT_HEAD",
+      "name_en": "Department Head",
+      "group": "A",
+      "is_approver": true
+    },
+    {
+      "code": "CHIEF_AUDITOR",
+      "name_en": "Chief Auditor",
+      "group": "A",
+      "is_approver": true
+    },
+    {
+      "code": "CHIEF_ACCOUNTANT",
+      "name_en": "Chief Accounts Officer",
+      "group": "A",
+      "is_approver": true
+    },
+    {
+      "code": "DY_COMMISSIONER",
+      "name_en": "Deputy Commissioner",
+      "group": "A",
+      "is_approver": true
+    },
+    {
+      "code": "PENSION_SECTION",
+      "name_en": "Pension Section In-charge",
+      "group": "B"
+    }
+  ],
+  "number_series": {
+    "CASE": "KMC-PEN-{YYYY}-{SEQ:4}",
+    "PPO": "KMC/{SEQ:6}",
+    "GPO": "KMC/G/{SEQ:6}",
+    "CPO": "KMC/C/{SEQ:6}",
+    "BILL": "KMC/PENBILL/{YYYY}{MM}-{BILLTYPE}{SEQ:2}",
+    "REQUEST": "KMC-R-{SEQ:5}"
+  },
+  "users_sample": [
+    {
+      "username": "kmc.clerk",
+      "name": "R. Kamble (synthetic)",
+      "designation": "PENSION_CLERK",
+      "scope": "ALL",
+      "roles": [
+        "CLERK"
+      ]
+    },
+    {
+      "username": "kmc.depthead.health",
+      "name": "N. Pawar (synthetic)",
+      "designation": "DEPT_HEAD",
+      "scope": {
+        "departments": [
+          "HEALTH"
+        ]
+      },
+      "roles": [
+        "APPROVER"
+      ]
+    },
+    {
+      "username": "kmc.auditor",
+      "name": "S. More (synthetic)",
+      "designation": "CHIEF_AUDITOR",
+      "scope": "ALL",
+      "roles": [
+        "AUDIT"
+      ]
+    },
+    {
+      "username": "kmc.cao",
+      "name": "A. Jadhav (synthetic)",
+      "designation": "CHIEF_ACCOUNTANT",
+      "scope": "ALL",
+      "roles": [
+        "ACCOUNTS",
+        "SANCTIONING_AUTHORITY"
+      ]
+    },
+    {
+      "username": "kmc.dyc",
+      "name": "K. Shinde (synthetic)",
+      "designation": "DY_COMMISSIONER",
+      "scope": "ALL",
+      "roles": [
+        "SANCTIONING_AUTHORITY"
+      ]
+    },
+    {
+      "username": "kmc.pension",
+      "name": "G. Patil (synthetic)",
+      "designation": "PENSION_SECTION",
+      "scope": "ALL",
+      "roles": [
+        "DISBURSING"
+      ]
+    },
+    {
+      "username": "kmc.admin",
+      "name": "onPoint Admin",
+      "designation": null,
+      "scope": "ALL",
+      "roles": [
+        "TENANT_ADMIN"
+      ],
+      "note": "Local dev only. In UAT/prod onPoint acts through support sessions (D-10)."
+    }
+  ],
+  "workflows": [
+    {
+      "processType": "PENSION_CASE_NEW",
+      "version": 1,
+      "claimMode": "SHARED",
+      "resubmitTo": "RETURNING_STAGE",
+      "stages": [
+        {
+          "key": "INITIATE",
+          "name": {
+            "en": "Case initiation (central pension clerk)",
+            "mr": "[MR translation]"
+          },
+          "assignee": {
+            "type": "DESIGNATION",
+            "designations": [
+              "PENSION_CLERK"
+            ],
+            "scope": "ALL"
+          },
+          "actions": [
+            "SUBMIT"
+          ],
+          "isInitiator": true
+        },
+        {
+          "key": "DEPT_VERIFY",
+          "name": {
+            "en": "Department head verification",
+            "mr": "[MR translation]"
+          },
+          "assignee": {
+            "type": "DESIGNATION",
+            "designations": [
+              "DEPT_HEAD"
+            ],
+            "scope": "SAME_DEPARTMENT_AS_CASE"
+          },
+          "actions": [
+            "APPROVE",
+            "RETURN"
+          ],
+          "returnTargets": [
+            "INITIATE"
+          ],
+          "slaDays": 10
+        },
+        {
+          "key": "DYC_SANCTION",
+          "name": {
+            "en": "Deputy Commissioner sanction (only compassionate / invalid)",
+            "mr": "[MR translation]"
+          },
+          "condition": {
+            "in": [
+              {
+                "var": "case.category"
+              },
+              [
+                "COMPASSIONATE",
+                "INVALID"
+              ]
+            ]
+          },
+          "assignee": {
+            "type": "DESIGNATION",
+            "designations": [
+              "DY_COMMISSIONER"
+            ],
+            "scope": "ALL"
+          },
+          "actions": [
+            "APPROVE",
+            "RETURN",
+            "REJECT"
+          ],
+          "returnTargets": [
+            "INITIATE"
+          ],
+          "slaDays": 7
+        },
+        {
+          "key": "AUDIT",
+          "name": {
+            "en": "Chief Auditor",
+            "mr": "[MR translation]"
+          },
+          "assignee": {
+            "type": "DESIGNATION",
+            "designations": [
+              "CHIEF_AUDITOR"
+            ],
+            "scope": "ALL"
+          },
+          "actions": [
+            "APPROVE",
+            "RETURN"
+          ],
+          "returnTargets": [
+            "INITIATE"
+          ],
+          "slaDays": 7
+        },
+        {
+          "key": "AUTHORIZE",
+          "name": {
+            "en": "Chief Accounts Officer authorization",
+            "mr": "[MR translation]"
+          },
+          "assignee": {
+            "type": "DESIGNATION",
+            "designations": [
+              "CHIEF_ACCOUNTANT"
+            ],
+            "scope": "ALL"
+          },
+          "actions": [
+            "APPROVE",
+            "RETURN"
+          ],
+          "returnTargets": [
+            "INITIATE",
+            "AUDIT"
+          ],
+          "slaDays": 5,
+          "onApprove": [
+            "SNAPSHOT_CALC",
+            "ISSUE_PPO",
+            "ISSUE_GPO",
+            "ISSUE_CPO",
+            "CREATE_PENSIONER",
+            "ADD_TO_ROLL"
+          ]
+        }
+      ]
+    },
+    {
+      "processType": "MONTHLY_BILL",
+      "version": 1,
+      "stages": [
+        {
+          "key": "PREPARE",
+          "name": {
+            "en": "Prepare roll",
+            "mr": "[MR translation]"
+          },
+          "assignee": {
+            "type": "DESIGNATION",
+            "designations": [
+              "PENSION_SECTION"
+            ],
+            "scope": "ALL"
+          },
+          "actions": [
+            "APPROVE"
+          ],
+          "onApprove": [
+            "FREEZE_ROLL"
+          ]
+        },
+        {
+          "key": "APPROVE_BILL",
+          "name": {
+            "en": "Verify & approve bill",
+            "mr": "[MR translation]"
+          },
+          "assignee": {
+            "type": "DESIGNATION",
+            "designations": [
+              "CHIEF_ACCOUNTANT"
+            ],
+            "scope": "ALL"
+          },
+          "actions": [
+            "APPROVE",
+            "RETURN"
+          ],
+          "returnTargets": [
+            "PREPARE"
+          ],
+          "onApprove": [
+            "GENERATE_BILL",
+            "GENERATE_PAYMENT_FILE",
+            "SUBMIT_TREASURY"
+          ]
+        },
+        {
+          "key": "TREASURY",
+          "name": {
+            "en": "Bank processing",
+            "mr": "[MR translation]"
+          },
+          "assignee": {
+            "type": "SYSTEM"
+          },
+          "actions": [
+            "STATUS_UPDATE"
+          ]
+        },
+        {
+          "key": "RECONCILE",
+          "name": {
+            "en": "Reconcile",
+            "mr": "[MR translation]"
+          },
+          "assignee": {
+            "type": "DESIGNATION",
+            "designations": [
+              "PENSION_SECTION"
+            ],
+            "scope": "ALL"
+          },
+          "actions": [
+            "APPROVE"
+          ],
+          "onApprove": [
+            "CLOSE_MONTH"
+          ]
+        }
+      ]
+    }
+  ],
+  "cycle_settings": {
+    "open_day": 1,
+    "cutoff_day": 12,
+    "lump_sum_routing": "SEPARATE_BILL",
+    "treasury_mode": "MANUAL",
+    "bank_file_format": "CSV_GENERIC",
+    "lc_due_month": 11,
+    "lc_grace_months": null,
+    "auto_detach": false
+  },
+  "integrations": {
+    "LC_PROVIDER": {
+      "mode": "MOCK"
+    },
+    "TREASURY": {
+      "mode": "MANUAL"
+    },
+    "SMS": {
+      "mode": "MOCK"
+    }
+  },
+  "rule_overrides": [
+    {
+      "rule_key": "gratuity_ceiling",
+      "category": null,
+      "value": 1400000,
+      "gr_ref": "[ILLUSTRATIVE KMC resolution, not a real value; confirm with KMC Accounts]",
+      "effective_from": "2026-04-01",
+      "status": "DRAFT",
+      "note": "Illustrative override to prove a tenant value differs from the baseline (baseline is null / TO_CONFIRM). Never activate without a real resolution."
+    }
+  ],
+  "notes": [
+    "Deliberately different from TMC (central clerk, conditional sanction stage, 4-stage bill, separate lump-sum bill, different numbering) to prove configuration-only onboarding. All values illustrative; confirm with KMC."
+  ]
+}

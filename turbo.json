@@ -1,0 +1,47 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "build": {
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        "dist/**"
+      ]
+    },
+    "typecheck": {
+      "dependsOn": [
+        "^build"
+      ]
+    },
+    "test": {
+      "dependsOn": [
+        "^build"
+      ],
+      "passThroughEnv": [
+        "CI",
+        "TEST_DATABASE_URL",
+        "TEST_APP_DATABASE_URL"
+      ]
+    },
+    "dev": {
+      "dependsOn": [
+        "^build"
+      ],
+      "cache": false,
+      "persistent": true,
+      "passThroughEnv": [
+        "APP_DATABASE_URL",
+        "DATABASE_URL",
+        "REDIS_URL",
+        "API_PORT",
+        "TENANT_BASE_DOMAINS",
+        "AUTH_COOKIE_SECURE",
+        "AUTH_MFA_DISABLED",
+        "AUTH_JWT_SECRET",
+        "AUTH_MFA_KEY",
+        "NODE_ENV"
+      ]
+    }
+  }
+}

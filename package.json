@@ -1,0 +1,41 @@
+{
+  "name": "pension-point-backend",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "dotenv -e .env -- turbo run dev --filter=@pp/api --filter=@pp/worker",
+    "dev:api": "dotenv -e .env -- pnpm --filter @pp/api dev",
+    "dev:worker": "dotenv -e .env -- pnpm --filter @pp/worker dev",
+    "build": "turbo run build",
+    "lint": "eslint . --max-warnings=0",
+    "format:check": "prettier --check .",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "db:setup": "tsx scripts/setup-local-db.ts",
+    "db:migrate": "tsx scripts/db-migrate.ts",
+    "db:seed": "tsx scripts/db-seed.ts",
+    "db:roles": "tsx scripts/db-roles.ts",
+    "platform:user": "tsx scripts/platform-user.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@node-rs/argon2": "2.2.2",
+    "@types/node": "22.20.7",
+    "@types/pg": "8.23.1",
+    "dotenv": "16.6.1",
+    "dotenv-cli": "8.0.0",
+    "eslint": "9.39.5",
+    "globals": "16.5.0",
+    "pg": "8.23.1",
+    "prettier": "3.10.1",
+    "tsx": "4.23.15",
+    "turbo": "2.11.13",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "3.2.7"
+  }
+}
